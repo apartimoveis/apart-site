@@ -570,6 +570,7 @@ body.det .splitr{gap:0!important;justify-content:flex-start!important}
 
 #s-sobre.only .lzimg{background:#26364f url(img/atn-lazer-arte.jpg) center/cover!important;padding:0;min-height:0;border-radius:18px}
 #s-sobre.only .lz li{padding-top:15px;padding-bottom:15px}
+@media(min-width:901px){#s-sobre.only .lz.lzcol{display:block!important;column-count:2;column-gap:36px}#s-sobre.only .lz.lzcol li{break-inside:avoid}#s-sobre.only .lz.lzcol li.lzb{break-before:column}}
 @media(min-width:901px){body.det .dhero .selos{grid-template-rows:repeat(2,146px)}}@media(max-width:900px){body.det .dhero .selos{grid-template-rows:repeat(2,146px)}}@media(max-width:560px){body.det .dhero .selos{grid-template-rows:repeat(3,136px)}}
 @media(min-width:901px){.dtec .med li{padding:9px 0}.dtec .med.und{margin-top:8px}.dtec .val{margin-top:18px}}
 @media(min-width:901px){.gcol2 .dtec{padding-bottom:20px}.dtec .val{margin-top:auto;margin-bottom:0}}
@@ -913,7 +914,7 @@ DET["acqua-venture-america"].fcards=[{ic:"pin",t:"Bairro SIM"},{ic:"bed",t:"2 qu
 DET["acqua-venture-america"].selos=[["coin","Subsídio de","até R$ 55.000"],["doc","Escritura gratuita"],["bar","Entrada parcelada no boleto"],["wave","Lazer","completo"]];
 DET["acqua-venture-america"].opcoes=[{t:"",it:[["","2 quartos"],["","Vaga de estacionamento"],["","Opção com varanda"]]}];
 DET["acqua-venture-america"].med=["Área construída: 36,30 m²"];DET["acqua-venture-america"].und="680 unidades";
-DET["acqua-venture-america"].valor=["A partir de","R$ 180.990"];
+DET["acqua-venture-america"].lzCols=true;DET["acqua-venture-america"].valor=["A partir de","R$ 180.990"];
 DET["acqua-venture-america"].primeira="am-parque-aquatico-aerea";DET["acqua-venture-america"].ctaT="Gostou do<br>Acqua Venture<br>América?";
 DET["acqua-venture-america"].end=["Av. Azaleias e Av. José Raimundo Aras","Jardim América - Bairro SIM","Feira de Santana/BA"];
 DET["acqua-venture-america"].mapaUrl="https://maps.app.goo.gl/Hfb6QESn43F4Nev38";
@@ -939,7 +940,7 @@ function openDet(slug){
   var fc=d.fcards||d.fatos.map(function(f,i){return {ic:ic[i],t:f[1],s:""}});
   $("d-sobre-t").textContent="Sobre o empreendimento";$("d-tecw").style.display=d.opcoes?"":"none";$("d-tec").innerHTML=d.opcoes?'<ul class="chk">'+d.opcoes[0].it.map(function(r){return r[1]}).concat(d.checks||[]).map(function(c){return "<li>"+esc(c)+"</li>"}).join("")+"</ul>"+(d.med?'<ul class="med">'+d.med.map(function(c){return '<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+ICO.ruler+"</svg>"+esc(c)+"</li>"}).join("")+"</ul>":"")+(d.und?'<ul class="med und"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+ICO.bld+"</svg>"+esc(d.und)+"</li></ul>":"")+(d.und&&d.bairro?'<ul class="med und"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+ICO.pin+"</svg>Bairro: "+esc(d.bairro)+"</li></ul>":"")+(d.valor?'<div class="val"><span>Valor</span><em>'+esc(d.valor[0])+'</em><b>'+esc(d.valor[1])+"</b></div>":""):"";$("d-texto").parentNode.style.display=d.opcoes?"none":"";$("s-sobre").classList.toggle("only",!!d.opcoes);$("d-texto").innerHTML=d.texto.map(function(t){return "<p>"+esc(t)+"</p>"}).join("");
   var vv=document.querySelector("#d-tec .val");if(vv)vv.style.marginTop=d.valGap?"34px":"";
-  $("d-lazer").innerHTML=d.lazer.map(function(t){return "<li>"+esc(t)+"</li>"}).join("");
+  $("d-lazer").innerHTML=d.lazer.map(function(t){return "<li>"+esc(t)+"</li>"}).join("");$("d-lazer").classList.toggle("lzcol",!!d.lzCols);if(d.lzCols){var lzn=$("d-lazer").children[Math.ceil(d.lazer.length/2)];if(lzn)lzn.className="lzb"}
   fotos=d.fotos.concat([[d.mapa.img,"Implantação do condomínio"]]).concat((d.plantas||[]).map(function(x){return [x.img,"Planta: "+x.t]}));lbList=fotos;
   if(d.primeira){var ix=-1;fotos.forEach(function(f,i){if(f[0]===d.primeira)ix=i});if(ix>0){var f0=fotos.splice(ix,1)[0];fotos.unshift(f0)}}
   ci=0;showCar();
