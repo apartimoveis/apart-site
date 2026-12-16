@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://apartimoveisimob.com.br/sitemap.xml
