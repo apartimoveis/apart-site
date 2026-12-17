@@ -6,11 +6,13 @@
 (function () {
   var CRM = "https://crm.apartimoveisimob.com.br/public/leads";
   var NUM = "5575991154780";
+  var CODIGOS = { "atlanta-ii": "001", "life-residence": "002", "acqua-venture-america": "003" };
   var NOMES = { "atlanta-ii": "Atlanta II", "life-residence": "Life Residence", "acqua-venture-america": "Acqua Venture América" };
   var KEY = "apart_lead";
 
   function ls(k, v) { try { if (v === undefined) return sessionStorage.getItem(k); sessionStorage.setItem(k, v); } catch (e) {} return null; }
   function desktop() { return window.innerWidth >= 900 && window.matchMedia && matchMedia("(hover:hover) and (pointer:fine)").matches; }
+  function rot(slug) { return NOMES[slug] ? NOMES[slug] + (CODIGOS[slug] ? " (código " + CODIGOS[slug] + ")" : "") : ""; }
   function slugAtual(a) {
     var d = a && a.getAttribute && a.getAttribute("data-imovel"); if (d) return d;
     var m = /^#imovel-([a-z0-9-]+)/.exec(location.hash); if (m) return m[1];
@@ -47,7 +49,7 @@
   function urlWA(href, nome, slug) {
     var t = "";
     try { t = new URL(href).searchParams.get("text") || ""; } catch (e) {}
-    if (!t) t = "Olá! Vim pelo site da Apart Imóveis." + (slug && NOMES[slug] ? " Tenho interesse no " + NOMES[slug] + "." : "");
+    if (!t) t = "Olá! Vim pelo site da Apart Imóveis." + (slug && NOMES[slug] ? " Tenho interesse no " + rot(slug) + "." : "");
     if (nome) t += " Meu nome é " + nome + ".";
     return "https://wa.me/" + NUM + "?text=" + encodeURIComponent(t);
   }
@@ -119,7 +121,7 @@
     function concluir(modo) {
       var d = validar(); if (!d) return;
       d.imovel = slug; d.website = f.querySelector(".hp").value;
-      var im = slug && NOMES[slug] ? " Imóvel: " + NOMES[slug] + "." : "";
+      var im = rot(slug) ? " Imóvel: " + rot(slug) + "." : "";
       d.message = (modo === "call" ? "Pediu para um corretor chamar (formulário do site)." : "Pediu atendimento pelo WhatsApp do site.") + im;
       ls(KEY, JSON.stringify({ name: d.name, phone: d.phone, email: d.email }));
       ls("apart_last", slug); enviar(d);
@@ -139,7 +141,7 @@
     var slug = slugAtual(a), salvo = null;
     try { salvo = JSON.parse(ls(KEY) || "null"); } catch (x) {}
     if (salvo && salvo.name && salvo.phone && !desktop()) {   /* celular, dados já deixados nesta visita: vai direto ao WhatsApp */
-      if ((ls("apart_last") || "") !== slug) { ls("apart_last", slug); enviar({ name: salvo.name, phone: salvo.phone, email: salvo.email, imovel: slug, message: "Pediu atendimento pelo WhatsApp do site." + (NOMES[slug] ? " Imóvel: " + NOMES[slug] + "." : "") }); }
+      if ((ls("apart_last") || "") !== slug) { ls("apart_last", slug); enviar({ name: salvo.name, phone: salvo.phone, email: salvo.email, imovel: slug, message: "Pediu atendimento pelo WhatsApp do site." + (rot(slug) ? " Imóvel: " + rot(slug) + "." : "") }); }
       window.open(urlWA(a.href, salvo.name, slug), "_blank", "noopener");
       return;
     }
