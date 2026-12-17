@@ -145,21 +145,4 @@
     }
     abrir(a.href, slug);
   }, true);
-
-  /* No computador o botão não abre conversa, abre o formulário: o texto diz isso */
-  var ROTULO = "Fale com a gente";
-  function renomear() {
-    if (!desktop()) return;
-    var ls2 = document.querySelectorAll('a[href*="wa.me/' + NUM + '"]');
-    for (var i = 0; i < ls2.length; i++) {
-      var a = ls2[i], w = document.createTreeWalker(a, NodeFilter.SHOW_TEXT, null), n;
-      while ((n = w.nextNode())) { if (n.nodeValue.trim().toLowerCase() === "whatsapp") n.nodeValue = n.nodeValue.replace(/whatsapp/i, ROTULO); }
-      var al = a.getAttribute("aria-label");
-      if (al && /^(falar no )?whatsapp$/i.test(al.trim()) && a.textContent.trim()) a.setAttribute("aria-label", ROTULO);
-    }
-  }
-  var agenda = 0;
-  function quando() { clearTimeout(agenda); agenda = setTimeout(renomear, 60); }
-  document.addEventListener("DOMContentLoaded", function () { renomear(); try { new MutationObserver(quando).observe(document.body, { childList: true, subtree: true, characterData: false }); } catch (e) {} });
-  if (document.readyState !== "loading") { renomear(); try { new MutationObserver(quando).observe(document.body, { childList: true, subtree: true }); } catch (e) {} }
 })();
