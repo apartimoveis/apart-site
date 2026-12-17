@@ -41,6 +41,7 @@
       fetch(CRM, { method: "POST", headers: { "content-type": "application/json" }, body: corpo, keepalive: true, mode: "cors" }).catch(function () {});
     } catch (e) {}
   }
+  window.apartDesktop = desktop;
   window.apartLead = function (d) {
     if (!d || !d.name || soDigitos(d.phone).length < 10) return;
     enviar({ name: d.name, phone: soDigitos(d.phone), email: d.email, message: d.message, imovel: d.imovel || slugAtual(), ref: d.ref });
@@ -89,7 +90,7 @@
       '<form novalidate>' +
       '<label for="wal-n">Nome</label><input id="wal-n" name="name" autocomplete="name" maxlength="120">' +
       '<label for="wal-t2">Telefone com DDD</label><input id="wal-t2" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(75) 99999-9999">' +
-      '<label for="wal-e">E-mail <span style="font-weight:400;color:#8a8d96">(opcional)</span></label><input id="wal-e" name="email" type="email" autocomplete="email" maxlength="200">' +
+      '<label for="wal-e">E-mail</label><input id="wal-e" name="email" type="email" autocomplete="email" maxlength="200">' +
       '<input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">' +
       '<div class="wal-err" id="wal-err" role="alert"></div>' +
       '<div class="wal-act">' + (dk ? '<button type="submit" class="wal-go wal-red">Enviar</button>' : '<button type="submit" class="wal-go">Enviar</button>') + '</div>' +
@@ -112,10 +113,11 @@
     ov.addEventListener("mousedown", function (ev) { if (ev.target === ov) fechar(); });
     box.querySelector(".wal-x").onclick = fechar;
     function validar() {
-      n.classList.remove("bad"); t.classList.remove("bad"); er.textContent = "";
+      n.classList.remove("bad"); t.classList.remove("bad"); e.classList.remove("bad"); er.textContent = "";
       var nm = n.value.trim(), ph = soDigitos(t.value);
       if (nm.length < 2) { n.classList.add("bad"); er.textContent = "Informe seu nome."; n.focus(); return null; }
       if (ph.length < 10 || ph.length > 11) { t.classList.add("bad"); er.textContent = "Informe um telefone com DDD."; t.focus(); return null; }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e.value.trim())) { e.classList.add("bad"); er.textContent = "Informe um e-mail válido."; e.focus(); return null; }
       return { name: nm, phone: ph, email: e.value.trim() };
     }
     function concluir(modo) {
@@ -135,8 +137,9 @@
 
   document.addEventListener("click", function (ev) {
     if (ev.defaultPrevented || ev.button || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) return;
-    var a = ev.target.closest ? ev.target.closest('a[href*="wa.me/' + NUM + '"]') : null;
+    var a = ev.target.closest ? ev.target.closest('a[href*="wa.me/' + NUM + '"], a[href^="tel:"]') : null;
     if (!a) return;
+    if (/^tel:/i.test(a.getAttribute("href") || "") && !desktop()) return;   /* no celular o número continua ligando */
     ev.preventDefault(); ev.stopPropagation();
     var slug = slugAtual(a), salvo = null;
     try { salvo = JSON.parse(ls(KEY) || "null"); } catch (x) {}
