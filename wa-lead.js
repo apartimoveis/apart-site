@@ -100,7 +100,7 @@
     ".wal-go.wal-red{background:#d3202a}.wal-go.wal-red:hover{background:#b81b24}" +
     ".wal-err{margin-top:10px;font-size:13px;color:#d3202a}.wal-err:empty{display:none}" +
     ".wal-ov{flex-direction:column;gap:10px;background:rgba(20,17,17,.68)}" +
-    ".wal-tt{width:min(410px,100%);margin:0;color:#C1272D;font-family:var(--f-b,'DM Sans',system-ui,sans-serif);font-weight:800;font-size:14px;line-height:1.2;letter-spacing:.16em;text-transform:uppercase;text-align:left}" +
+    ".wal-tt{width:min(410px,100%);margin:0;color:#fff;font-family:var(--f-b,'DM Sans',system-ui,sans-serif);font-weight:800;font-size:14px;line-height:1.2;letter-spacing:.16em;text-transform:uppercase;text-align:left}" +
     ".wal-box{width:min(410px,100%);padding:22px 22px 20px;border-radius:20px;border:1px solid #e4dfdf;background:linear-gradient(135deg,#fff 0%,#f7f5f5 100%)}" +
     ".wal-ct{display:flex;align-items:center;gap:10px;font-size:16px;line-height:1.3;margin:0 0 7px;padding-right:36px;color:#141111}.wal-ct svg{width:22px;height:22px;flex:none}.wal-ct.w{color:#C1272D}" +
     ".wal-box label{font-size:14px;font-weight:700;margin:11px 0 4px}.wal-box input{height:42px;border-color:#e4dfdf}" +
