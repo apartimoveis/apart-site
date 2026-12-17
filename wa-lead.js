@@ -12,6 +12,12 @@
 
   function ls(k, v) { try { if (v === undefined) return sessionStorage.getItem(k); sessionStorage.setItem(k, v); } catch (e) {} return null; }
   function desktop() { return window.innerWidth >= 900 && window.matchMedia && matchMedia("(hover:hover) and (pointer:fine)").matches; }
+  /* texto que vai para o CRM: só o nome do empreendimento; imóvel de via pública quando a página avisa (data-tipo="via-publica") */
+  function nomeCrm(slug) {
+    if (NOMES[slug]) return NOMES[slug];
+    var t = (document.body && document.body.getAttribute("data-tipo")) || "";
+    return t === "via-publica" ? "imóvel de via pública" : "";
+  }
   function rot(slug) { return NOMES[slug] ? NOMES[slug] + (CODIGOS[slug] ? " (código " + CODIGOS[slug] + ")" : "") : ""; }
   function slugAtual(a) {
     var d = a && a.getAttribute && a.getAttribute("data-imovel"); if (d) return d;
@@ -159,7 +165,7 @@
     function concluir(modo) {
       var d = validar(); if (!d) return;
       d.imovel = slug; d.website = f.querySelector(".hp").value;
-      var im = rot(slug) ? " Imóvel: " + rot(slug) + "." : "";
+      var im = nomeCrm(slug) ? " Imóvel: " + nomeCrm(slug) + "." : "";
       d.message = (modo === "call" ? "Pediu para um corretor chamar (formulário do site)." : "Pediu atendimento pelo WhatsApp do site.") + im;
       ls(KEY, JSON.stringify({ name: d.name, phone: d.phone, email: d.email }));
       ls("apart_last", slug); enviar(d);
@@ -179,7 +185,7 @@
     var slug = slugAtual(a), salvo = null;
     try { salvo = JSON.parse(ls(KEY) || "null"); } catch (x) {}
     if (salvo && salvo.name && salvo.phone && !desktop()) {   /* celular, dados já deixados nesta visita: vai direto ao WhatsApp */
-      if ((ls("apart_last") || "") !== slug) { ls("apart_last", slug); enviar({ name: salvo.name, phone: salvo.phone, email: salvo.email, imovel: slug, message: "Pediu atendimento pelo WhatsApp do site." + (rot(slug) ? " Imóvel: " + rot(slug) + "." : "") }); }
+      if ((ls("apart_last") || "") !== slug) { ls("apart_last", slug); enviar({ name: salvo.name, phone: salvo.phone, email: salvo.email, imovel: slug, message: "Pediu atendimento pelo WhatsApp do site." + (nomeCrm(slug) ? " Imóvel: " + nomeCrm(slug) + "." : "") }); }
       window.open(urlWA(a.href, salvo.name, slug), "_blank", "noopener");
       return;
     }
