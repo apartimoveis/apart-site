@@ -128,8 +128,7 @@
       ls(KEY, JSON.stringify({ name: d.name, phone: d.phone, email: d.email }));
       ls("apart_last", slug); enviar(d);
       if (modo === "wa") { window.open(urlWA(href, d.name, slug), "_blank", "noopener"); fechar(); return; }
-      box.innerHTML = '<button type="button" class="wal-x" aria-label="Fechar">×</button><div class="wal-ok"><b>Recebemos seus dados</b><span>Em breve um corretor entra em contato.</span></div>';
-      box.querySelector(".wal-x").onclick = fechar; setTimeout(fechar, 4500);
+      window.location.href = "/obrigado.html";
     }
     f.addEventListener("submit", function (ev) { ev.preventDefault(); concluir(dk ? "call" : "wa"); });
     setTimeout(function () { (n.value ? (t.value ? e : t) : n).focus(); }, 30);

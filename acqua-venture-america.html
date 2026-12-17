@@ -1028,7 +1028,7 @@ if(val("cart")==="Sim")L.push("*Carteira assinada há mais de 3 anos (somando os
 L.push("*Filho(s) menor(es) de 18 anos:* "+val("filhos"),"*Imóvel financiado:* "+val("fin"),"*Imóvel quitado com escritura:* "+val("quit"),"*Recebeu imóvel do governo/MCMV:* "+val("gov"),"*Empréstimo, FIES ou financiamento que comprometa a renda:* "+val("emp"));
 var rs=[];L.slice(3).forEach(function(x){if(/^\*CPF:\*\s*$/.test(x))return;rs.push(x.replace(/\*/g,"").replace("Carteira assinada há mais de 3 anos (somando os períodos)","Cart. +3 anos").replace("Empréstimo, FIES ou financiamento que comprometa a renda","Empréstimo/FIES"))});
 if(window.apartLead)window.apartLead({name:document.getElementById("s-n").value.trim(),phone:T.value,email:M.value.trim(),message:("Fez a simulação de financiamento no site. "+rs.join("; ")).slice(0,500)});
-if(window.apartDesktop&&window.apartDesktop()){F.innerHTML='<h3 class="sh">Recebemos seus dados</h3><p class="snote" style="font-size:16px;color:inherit">Em breve um corretor entra em contato com o resultado da sua simulação.</p>';window.scrollTo({top:F.getBoundingClientRect().top+window.pageYOffset-140,behavior:"smooth"});return}
+if(window.apartDesktop&&window.apartDesktop()){window.location.href="/obrigado.html?o=simulacao";return}
 window.open("https://wa.me/5575991154780?text="+encodeURIComponent(L.join("\n")),"_blank")})
 })();
 </script>

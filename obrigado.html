@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recebemos seus dados | Apart Imóveis</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;800;900&family=DM+Sans:wght@400;500;700&display=swap">
+<style>
+:root{--red:#C1272D;--bg:#FFFFFF;--bg2:#F5F3F3;--ink:#141111;--mute:#5E5757;--line:#E4DFDF;--f-d:'Archivo',system-ui,sans-serif;--f-b:'DM Sans',system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141111;--bg2:#1E1A1A;--ink:#F6F2F2;--mute:#B5ACAC;--line:#3A3333;color-scheme:dark}}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-b);font-size:17px;line-height:1.55;display:flex;flex-direction:column;min-height:100vh}
+.top{padding:28px max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px));max-width:1180px;width:100%;margin:0 auto}
+.top svg{height:46px;width:auto;aspect-ratio:629.8/262;display:block}
+main{flex:1;display:flex;align-items:center;justify-content:center;padding:40px max(16px,env(safe-area-inset-right,0px)) 64px max(16px,env(safe-area-inset-left,0px))}
+.card{width:100%;max-width:560px;text-align:center;background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:56px 40px}
+.ok{width:64px;height:64px;border-radius:50%;background:var(--red);display:grid;place-items:center;margin:0 auto 28px}
+.ok svg{width:30px;height:30px;stroke:#fff;fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+h1{font-family:var(--f-d);font-weight:900;font-size:34px;line-height:1.1;letter-spacing:-0.02em;margin:0 0 16px}
+p{margin:0 0 36px;font-size:18px;color:var(--mute)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 32px;border-radius:8px;background:var(--red);color:#fff;font-weight:700;font-size:16px;text-decoration:none}
+.btn:hover{background:#a51f25}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.foot{padding:0 16px 28px;text-align:center;font-size:14px;color:var(--mute)}
+@media (max-width:480px){.card{padding:40px 24px}h1{font-size:28px}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="nome" viewBox="44.65 44 629.8 262"><g fill="none" stroke="#C1272D" stroke-width="35"><circle cx="140.6" cy="163.91" r="52.45"/><path d="M193.05 163.91V233.86"/><circle cx="285.1" cy="163.91" r="52.45"/><path d="M232.65 163.91V280"/><circle cx="429.6" cy="163.91" r="52.45"/><path d="M482.05 163.91V233.86"/><path d="M521.55 233.86V163.91A52.45 52.45 0 0 1 574 111.46"/><path d="M596 70V163.91A52.45 52.45 0 0 0 648.45 216.36"/><path d="M596 111.46H648.45"/></g></symbol></svg>
+<header class="top"><a href="/" aria-label="Apart Imóveis, início"><svg viewBox="0 0 629.8 262" role="img" aria-label="Apart Imóveis"><use href="#nome"/></svg></a></header>
+<main>
+<section class="card" aria-labelledby="t">
+<div class="ok" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+<h1 id="t">Recebemos seus dados</h1>
+<p id="msg">Em breve um corretor da nossa equipe entra em contato com você.</p>
+<a class="btn" href="/">Voltar ao início</a>
+</section>
+</main>
+<div class="foot">Apart Imóveis · CRECI PJ 2036</div>
+<script>
+(function(){var o=(location.search.match(/[?&]o=([a-z]+)/)||[])[1];
+if(o==="simulacao")document.getElementById("msg").textContent="Em breve um corretor entra em contato com o resultado da sua simulação."})();
+</script>
+</body>
+</html>
