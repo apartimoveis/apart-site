@@ -25,7 +25,9 @@
   }
   function soDigitos(s) { return String(s || "").replace(/\D/g, ""); }
   function mascara(v) {
-    v = soDigitos(v).slice(0, 11);
+    v = soDigitos(v);
+    if (v.length > 11 && v.slice(0, 2) === "55") v = v.slice(2);
+    v = v.slice(0, 11);
     if (v.length > 6) return "(" + v.slice(0, 2) + ") " + v.slice(2, v.length > 10 ? 7 : 6) + "-" + v.slice(v.length > 10 ? 7 : 6);
     if (v.length > 2) return "(" + v.slice(0, 2) + ") " + v.slice(2);
     return v;
@@ -97,6 +99,13 @@
     ".wal-go{background:#1FA855;color:#fff}.wal-go:hover{background:#198c47}" +
     ".wal-go.wal-red{background:#d3202a}.wal-go.wal-red:hover{background:#b81b24}" +
     ".wal-err{margin-top:10px;font-size:13px;color:#d3202a}.wal-err:empty{display:none}" +
+    ".wal-ov{flex-direction:column;gap:18px;background:rgba(20,17,17,.68)}" +
+    ".wal-tt{margin:0;color:#fff;font-family:'Archivo',system-ui,sans-serif;font-weight:900;font-size:34px;line-height:1;letter-spacing:-.035em;text-align:center}" +
+    ".wal-box{width:min(410px,100%);padding:22px 22px 20px;border-radius:20px;border:1px solid #e4dfdf;background:linear-gradient(135deg,#fff 0%,#f7f5f5 100%)}" +
+    ".wal-ct{display:flex;align-items:center;gap:10px;font-size:16px;line-height:1.3;margin:0 0 7px;padding-right:36px;color:#141111}.wal-ct svg{width:22px;height:22px;flex:none}.wal-ct.w{color:#C1272D}" +
+    ".wal-box label{font-size:14px;font-weight:700;margin:11px 0 4px}.wal-box input{height:42px;border-color:#e4dfdf}" +
+    ".wal-act{margin-top:16px}.wal-go,.wal-go.wal-red{background:#1FA855}.wal-go:hover,.wal-go.wal-red:hover{background:#198c47}" +
+    "@media (max-width:480px){.wal-tt{font-size:30px}}" +
     ".wal-ok{text-align:center;padding:10px 0 4px}.wal-ok b{display:block;font-family:var(--f-d,inherit);font-size:22px;margin-bottom:8px}.wal-ok span{font-size:15px;color:#5b5e68;line-height:1.5}";
 
   function injetaCss() {
@@ -110,16 +119,18 @@
     var ov = document.createElement("div"); ov.className = "wal-ov";
     var dk = desktop(), tit = "Fale com a gente";
     ov.innerHTML =
+      '<h2 class="wal-tt" id="wal-t">' + tit + '</h2>' +
       '<div class="wal-box" role="dialog" aria-modal="true" aria-labelledby="wal-t">' +
       '<button type="button" class="wal-x" aria-label="Fechar">×</button>' +
-      '<h2 id="wal-t">' + tit + '</h2>' +
+      '<div class="wal-ct w"><svg viewBox="0 0 24 24" fill="#1FA855" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.200zm4.5-6.1c-.2-.1-1.500-.7-1.700-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.200-.3.200-.5.100a6.700 6.700 0 0 1-3.300-2.900c-.2-.4.200-.4.700-1.300.1-.2 0-.3 0-.5l-.8-1.800c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.300 3 3 0 0 0-.9 2.200c0 1.300.9 2.500 1 2.700.1.200 1.800 2.800 4.400 3.900 1.600.7 2.200.7 3 .6.500-.1 1.500-.6 1.700-1.200.2-.6.200-1.100.2-1.200-.1-.1-.3-.2-.5-.3z"/></svg><span>(75) 99115-4780</span></div>' +
+      '<div class="wal-ct"><svg viewBox="0 0 24 24" fill="none" stroke="#6b6666" stroke-width="1.8" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/></svg><span>apartimoveisimob@gmail.com</span></div>' +
       '<form novalidate>' +
-      '<label for="wal-n">Nome</label><input id="wal-n" name="name" autocomplete="name" maxlength="120">' +
-      '<label for="wal-t2">Telefone com DDD</label><input id="wal-t2" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(75) 99999-9999">' +
-      '<label for="wal-e">E-mail</label><input id="wal-e" name="email" type="email" autocomplete="email" maxlength="200">' +
+      '<label for="wal-n">Nome</label><input id="wal-n" name="name" autocomplete="name" maxlength="120" placeholder="Seu nome">' +
+      '<label for="wal-t2">Telefone</label><input id="wal-t2" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(75) 99999-9999">' +
+      '<label for="wal-e">E-mail (opcional)</label><input id="wal-e" name="email" type="email" autocomplete="email" maxlength="200" placeholder="Seu e-mail">' +
       '<input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">' +
       '<div class="wal-err" id="wal-err" role="alert"></div>' +
-      '<div class="wal-act">' + (dk ? '<button type="submit" class="wal-go wal-red">Enviar</button>' : '<button type="submit" class="wal-go">Enviar</button>') + '</div>' +
+      '<div class="wal-act">' + '<button type="submit" class="wal-go">Enviar</button>' + '</div>' +
       '</form></div>';
     document.body.appendChild(ov);
     var box = ov.querySelector(".wal-box"), f = ov.querySelector("form"), n = ov.querySelector("#wal-n"), t = ov.querySelector("#wal-t2"), e = ov.querySelector("#wal-e"), er = ov.querySelector("#wal-err");
@@ -143,8 +154,8 @@
       var nm = n.value.trim(), ph = soDigitos(t.value);
       if (nm.length < 2) { n.classList.add("bad"); er.textContent = "Informe seu nome."; n.focus(); return null; }
       if (ph.length < 10 || ph.length > 11) { t.classList.add("bad"); er.textContent = "Informe um telefone com DDD."; t.focus(); return null; }
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e.value.trim())) { e.classList.add("bad"); er.textContent = "Informe um e-mail válido."; e.focus(); return null; }
-      return { name: nm, phone: ph, email: e.value.trim() };
+      if (e.value.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e.value.trim())) { e.classList.add("bad"); er.textContent = "Informe um e-mail válido."; e.focus(); return null; }
+      return { name: nm, phone: ph, email: e.value.trim() || undefined };
     }
     function concluir(modo) {
       var d = validar(); if (!d) return;
