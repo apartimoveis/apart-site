@@ -51,21 +51,21 @@
     if (document.getElementById("apart-thanks")) return;
     var st = document.createElement("style"); st.id = "apart-thanks-css";
     st.textContent = "#apart-thanks{position:fixed;inset:0;z-index:100000;background:rgba(20,17,17,.68);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:24px 16px;font-family:'DM Sans',system-ui,sans-serif;animation:apt-f .2s ease}" +
-      "#apart-thanks .at-c{width:100%;max-width:460px;background:#fff;color:#141111;border-radius:16px;position:relative;padding:62px 32px 44px;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.35);animation:apt-u .25s ease}" +
-      "#apart-thanks .at-ok{position:absolute;left:50%;top:-34px;transform:translateX(-50%);width:68px;height:68px;border-radius:50%;background:#C1272D;border:5px solid #fff;display:grid;place-items:center;box-shadow:0 8px 20px rgba(0,0,0,.3)}" +
-      "#apart-thanks .at-ok svg{width:30px;height:30px;stroke:#fff;fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}" +
-      "#apart-thanks h2{font-family:'Archivo',system-ui,sans-serif;font-weight:900;font-size:46px;line-height:.98;letter-spacing:-.045em;margin:0 0 18px;color:#141111}" +
+      "#apart-thanks .at-c{width:100%;max-width:460px;background:#fff;color:#141111;border-radius:16px;position:relative;padding:66px 32px 44px;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.35);animation:apt-u .25s ease}" +
+      "#apart-thanks .at-ok{position:absolute;left:50%;top:-58px;transform:translateX(-50%);width:104px;height:104px;z-index:0;pointer-events:none}" +
+      "#apart-thanks .at-ok svg{width:104px;height:104px;display:block;overflow:visible;fill:none;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 6px 10px rgba(0,0,0,.28))}#apart-thanks .at-ok .w{stroke:#fff;stroke-width:9}#apart-thanks .at-ok .r{stroke:#C1272D;stroke-width:5}" +
+      "#apart-thanks h2{position:relative;z-index:1;font-family:'Archivo',system-ui,sans-serif;font-weight:900;font-size:46px;line-height:.98;letter-spacing:-.045em;margin:0 0 18px;color:#141111}" +
       "#apart-thanks p{margin:0;font-size:17px;line-height:1.3;color:#5E5757}" +
       "#apart-thanks .at-v{color:#fff;font-weight:700;font-size:16px;text-decoration:underline;text-underline-offset:4px;padding:10px 14px;border-radius:8px}" +
       "#apart-thanks .at-c:focus{outline:0}#apart-thanks .at-v:focus-visible{outline:3px solid #fff;outline-offset:2px}" +
       "@keyframes apt-f{from{opacity:0}to{opacity:1}}@keyframes apt-u{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}" +
-      "@media (prefers-color-scheme:dark){#apart-thanks .at-c{background:#1E1A1A;color:#F6F2F2}#apart-thanks .at-ok{border-color:#1E1A1A}#apart-thanks h2{color:#F6F2F2}#apart-thanks p{color:#B5ACAC}}" +
+      "@media (prefers-color-scheme:dark){#apart-thanks .at-c{background:#1E1A1A;color:#F6F2F2}#apart-thanks .at-ok .w{stroke:#1E1A1A}#apart-thanks h2{color:#F6F2F2}#apart-thanks p{color:#B5ACAC}}" +
       "@media (max-width:480px){#apart-thanks h2{font-size:38px}#apart-thanks p{font-size:16px}}" +
       "@media (prefers-reduced-motion:reduce){#apart-thanks,#apart-thanks .at-c{animation:none}}";
     document.head.appendChild(st);
     var o = document.createElement("div"); o.id = "apart-thanks"; o.setAttribute("role", "dialog"); o.setAttribute("aria-modal", "true"); o.setAttribute("aria-labelledby", "at-t");
     var msg = tipo === "simulacao" ? "Em breve um corretor entra em contato<br>com o resultado da sua simulação." : "Em breve um corretor da nossa equipe<br>entra em contato com você.";
-    o.innerHTML = '<div class="at-c" tabindex="-1"><div class="at-ok" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><h2 id="at-t">Recebemos<br>seus dados</h2><p></p></div><a class="at-v" href="/">\u2190 Voltar para o site</a>';
+    o.innerHTML = '<div class="at-c" tabindex="-1"><div class="at-ok" aria-hidden="true"><svg viewBox="0 0 24 24"><path class="w" d="M4 12.5l5.5 5.5L20 6.5"/><path class="r" d="M4 12.5l5.5 5.5L20 6.5"/></svg></div><h2 id="at-t">Recebemos<br>seus dados!</h2><p></p></div><a class="at-v" href="/">\u2190 Voltar para o site</a>';
     o.querySelector("p").innerHTML = msg;
     document.body.appendChild(o);
     o.querySelector(".at-c").focus();
