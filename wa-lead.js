@@ -1,7 +1,8 @@
-/* Captura de contato antes do WhatsApp (computador).
-   Clicou em qualquer link de WhatsApp da Apart: abre uma janela pedindo nome, telefone e e-mail,
-   envia para o CRM com o imóvel da página e só então abre o WhatsApp.
-   No celular o link segue direto para o WhatsApp, como antes. */
+/* Captura de contato nos botões de WhatsApp do site.
+   Qualquer clique em WhatsApp abre a janela "Fale com a gente" (nome, telefone, e-mail) e envia o contato ao CRM
+   com origem "site" e o imóvel da página.
+   Computador: só envia ao CRM, e um corretor chama a pessoa (o WhatsApp Web pediria QR Code).
+   Celular: envia ao CRM e em seguida abre o WhatsApp. */
 (function () {
   var CRM = "https://crm.apartimoveisimob.com.br/public/leads";
   var NUM = "5575991154780";
@@ -65,7 +66,7 @@
     ".wal-act{display:flex;flex-direction:column;gap:10px;margin-top:20px}" +
     ".wal-go,.wal-alt{display:flex;align-items:center;justify-content:center;gap:10px;height:50px;border-radius:8px;border:0;font-size:16px;font-weight:700;font-family:inherit;cursor:pointer}" +
     ".wal-go{background:#1FA855;color:#fff}.wal-go:hover{background:#198c47}" +
-    ".wal-alt{background:#fff;color:#1c1d22;border:1px solid #d3d5dc}.wal-alt:hover{background:#f6f6f9}" +
+    ".wal-go.wal-red{background:#d3202a}.wal-go.wal-red:hover{background:#b81b24}" +
     ".wal-err{margin-top:10px;font-size:13px;color:#d3202a}.wal-err:empty{display:none}" +
     ".wal-ok{text-align:center;padding:10px 0 4px}.wal-ok b{display:block;font-family:var(--f-d,inherit);font-size:22px;margin-bottom:8px}.wal-ok span{font-size:15px;color:#5b5e68;line-height:1.5}";
 
@@ -78,20 +79,19 @@
     injetaCss();
     var antes = document.activeElement;
     var ov = document.createElement("div"); ov.className = "wal-ov";
-    var tit = slug && NOMES[slug] ? "Fale sobre o " + NOMES[slug] : "Fale com a Apart Imóveis";
+    var dk = desktop(), tit = "Fale com a gente";
     ov.innerHTML =
       '<div class="wal-box" role="dialog" aria-modal="true" aria-labelledby="wal-t">' +
       '<button type="button" class="wal-x" aria-label="Fechar">×</button>' +
       '<h2 id="wal-t">' + tit + '</h2>' +
-      '<p class="s">Deixe seus dados. Você será direcionado para o WhatsApp ou um corretor vai lhe chamar.</p>' +
+      '<p class="s">' + (dk ? "Deixe seus dados e um corretor da Apart Imóveis vai chamar você no WhatsApp." : "Deixe seus dados. Em seguida você será direcionado para o WhatsApp.") + '</p>' +
       '<form novalidate>' +
       '<label for="wal-n">Nome</label><input id="wal-n" name="name" autocomplete="name" maxlength="120">' +
       '<label for="wal-t2">Telefone com DDD</label><input id="wal-t2" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(75) 99999-9999">' +
       '<label for="wal-e">E-mail <span style="font-weight:400;color:#8a8d96">(opcional)</span></label><input id="wal-e" name="email" type="email" autocomplete="email" maxlength="200">' +
       '<input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">' +
       '<div class="wal-err" id="wal-err" role="alert"></div>' +
-      '<div class="wal-act"><button type="submit" class="wal-go" data-m="wa">Continuar no WhatsApp</button>' +
-      '<button type="button" class="wal-alt" data-m="call">Prefiro que um corretor me chame</button></div>' +
+      '<div class="wal-act">' + (dk ? '<button type="submit" class="wal-go wal-red">Quero que um corretor me chame</button>' : '<button type="submit" class="wal-go">Continuar no WhatsApp</button>') + '</div>' +
       '</form></div>';
     document.body.appendChild(ov);
     var box = ov.querySelector(".wal-box"), f = ov.querySelector("form"), n = ov.querySelector("#wal-n"), t = ov.querySelector("#wal-t2"), e = ov.querySelector("#wal-e"), er = ov.querySelector("#wal-err");
@@ -120,27 +120,27 @@
     function concluir(modo) {
       var d = validar(); if (!d) return;
       d.imovel = slug; d.website = f.querySelector(".hp").value;
-      d.message = modo === "call" ? "Pediu para um corretor chamar (botão do site)." : "Clicou no WhatsApp do site.";
+      var im = slug && NOMES[slug] ? " Imóvel: " + NOMES[slug] + "." : "";
+      d.message = (modo === "call" ? "Pediu para um corretor chamar (formulário do site)." : "Pediu atendimento pelo WhatsApp do site.") + im;
       ls(KEY, JSON.stringify({ name: d.name, phone: d.phone, email: d.email }));
       ls("apart_last", slug); enviar(d);
       if (modo === "wa") { window.open(urlWA(href, d.name, slug), "_blank", "noopener"); fechar(); return; }
       box.innerHTML = '<button type="button" class="wal-x" aria-label="Fechar">×</button><div class="wal-ok"><b>Recebemos seus dados</b><span>Um corretor da Apart Imóveis vai entrar em contato com você pelo WhatsApp em breve.</span></div>';
       box.querySelector(".wal-x").onclick = fechar; setTimeout(fechar, 4500);
     }
-    f.addEventListener("submit", function (ev) { ev.preventDefault(); concluir("wa"); });
-    ov.querySelector('[data-m="call"]').onclick = function () { concluir("call"); };
+    f.addEventListener("submit", function (ev) { ev.preventDefault(); concluir(dk ? "call" : "wa"); });
     setTimeout(function () { (n.value ? (t.value ? e : t) : n).focus(); }, 30);
   }
 
   document.addEventListener("click", function (ev) {
     if (ev.defaultPrevented || ev.button || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) return;
     var a = ev.target.closest ? ev.target.closest('a[href*="wa.me/' + NUM + '"]') : null;
-    if (!a || !desktop()) return;
+    if (!a) return;
     ev.preventDefault(); ev.stopPropagation();
     var slug = slugAtual(a), salvo = null;
     try { salvo = JSON.parse(ls(KEY) || "null"); } catch (x) {}
-    if (salvo && salvo.name && salvo.phone) {   /* já deixou os dados nesta visita: segue direto, registrando o novo imóvel */
-      if ((ls("apart_last") || "") !== slug) { ls("apart_last", slug); enviar({ name: salvo.name, phone: salvo.phone, email: salvo.email, imovel: slug, message: "Clicou no WhatsApp do site." }); }
+    if (salvo && salvo.name && salvo.phone && !desktop()) {   /* celular, dados já deixados nesta visita: vai direto ao WhatsApp */
+      if ((ls("apart_last") || "") !== slug) { ls("apart_last", slug); enviar({ name: salvo.name, phone: salvo.phone, email: salvo.email, imovel: slug, message: "Pediu atendimento pelo WhatsApp do site." + (NOMES[slug] ? " Imóvel: " + NOMES[slug] + "." : "") }); }
       window.open(urlWA(a.href, salvo.name, slug), "_blank", "noopener");
       return;
     }
