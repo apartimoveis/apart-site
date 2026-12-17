@@ -991,7 +991,7 @@ var s=document.getElementById("st"),r=H[d],op=r&&m>=r[0]&&m<r[1];
 s.hidden=false;s.className="st"+(op?" open":"");
 s.querySelector("span").textContent=op?"Aberto agora · fecha às "+Math.floor(r[1]/60)+"h"+(r[1]%60?(""+r[1]%60):""):"Fechado agora";})();
 (function(){var c=document.getElementById("cp-mail");if(c)c.onclick=function(){var t=document.getElementById("cp-t"),m="apartimoveisimob@gmail.com";try{navigator.clipboard.writeText(m)}catch(e){}t.textContent="E-mail copiado!";setTimeout(function(){t.textContent=m},1800)};
-var f=document.getElementById("cform");if(f)f.addEventListener("submit",function(e){e.preventDefault();var n=document.getElementById("c-n").value.trim(),t=document.getElementById("c-t").value.trim(),m=document.getElementById("c-e").value.trim(),x=document.getElementById("c-m").value.trim();var s="Olá! "+(n?"Me chamo "+n+". ":"")+(t?"Telefone: "+t+". ":"")+(m?"E-mail: "+m+". ":"")+x;window.open("https://wa.me/5575991154780?text="+encodeURIComponent(s),"_blank")})})();
+var f=document.getElementById("cform");if(f)f.addEventListener("submit",function(e){e.preventDefault();var n=document.getElementById("c-n").value.trim(),t=document.getElementById("c-t").value.trim(),m=document.getElementById("c-e").value.trim(),x=document.getElementById("c-m").value.trim();var s="Olá! "+(n?"Me chamo "+n+". ":"")+(t?"Telefone: "+t+". ":"")+(m?"E-mail: "+m+". ":"")+x;try{window.apartLead&&window.apartLead({name:n,phone:t,email:m,message:x})}catch(_){}window.open("https://wa.me/5575991154780?text="+encodeURIComponent(s),"_blank")})})();
 route();
 
 (function(){var F=document.getElementById("sform");if(!F)return;
@@ -1025,5 +1025,6 @@ window.open("https://wa.me/5575991154780?text="+encodeURIComponent(L.join("\n"))
 })();
 </script>
 
+<script src="wa-lead.js" defer></script>
 </body>
 </html>
