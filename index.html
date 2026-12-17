@@ -774,22 +774,22 @@ body.pk .seoh,body.pk .seotxt{display:none}
 <h3 class="sh">Seus dados</h3>
 <div class="sg">
 <div class="f full"><label for="s-n">Nome completo</label><input id="s-n" autocomplete="name" placeholder="Seu nome completo" required></div>
-<div class="f"><label for="s-c">CPF</label><input id="s-c" inputmode="numeric" autocomplete="off" placeholder="000.000.000-00" maxlength="14" required></div>
+<div class="f"><label for="s-c">CPF (opcional)</label><input id="s-c" inputmode="numeric" autocomplete="off" placeholder="000.000.000-00" maxlength="14"></div>
 <div class="f"><label for="s-d">Data de nascimento</label><input id="s-d" inputmode="numeric" autocomplete="bday" placeholder="dd/mm/aaaa" maxlength="10" required></div>
 <div class="f full"><label for="s-e">Estado civil</label><select id="s-e" required><option value="">Selecione</option><option>Solteiro(a)</option><option>Casado(a)</option><option>União estável</option><option>Separado(a)</option><option>Divorciado(a)</option><option>Viúvo(a)</option></select></div>
 <div class="f"><label for="s-t">Telefone com DDD</label><input id="s-t" type="tel" inputmode="tel" autocomplete="tel" placeholder="(75) 99999-9999" maxlength="15" required></div>
 <div class="f"><label for="s-m">E-mail (opcional)</label><input id="s-m" type="email" autocomplete="email" placeholder="seu@email.com"></div>
 </div>
 <h3 class="sh">Renda e trabalho</h3>
-<div class="yn" ><span class="q">Trabalha de carteira assinada?</span><div class="seg"><label><input type="radio" name="cart" value="Sim"><span>Sim</span></label><label><input type="radio" name="cart" value="Não"><span>Não</span></label></div></div>
-<div class="sg"><div class="f full"><label for="s-r" id="s-rl">Qual o valor da sua renda bruta?</label><input id="s-r" inputmode="numeric" autocomplete="off" placeholder="R$ 0,00"></div></div>
-<div class="yn" id="yn3"><span class="q">Somando todos os períodos, trabalha de carteira assinada há mais de 3 anos?</span><div class="seg"><label><input type="radio" name="cart3" value="Sim"><span>Sim</span></label><label><input type="radio" name="cart3" value="Não"><span>Não</span></label></div></div>
+<div class="yn" ><span class="q">Trabalha de carteira assinada?</span><div class="seg"><label><input type="radio" name="cart" value="Sim" required><span>Sim</span></label><label><input type="radio" name="cart" value="Não" required><span>Não</span></label></div></div>
+<div class="sg"><div class="f full"><label for="s-r" id="s-rl">Qual o valor da sua renda bruta?</label><input id="s-r" inputmode="numeric" autocomplete="off" placeholder="R$ 0,00" required></div></div>
+<div class="yn" id="yn3"><span class="q">Somando todos os períodos, trabalha de carteira assinada há mais de 3 anos?</span><div class="seg"><label><input type="radio" name="cart3" value="Sim" required><span>Sim</span></label><label><input type="radio" name="cart3" value="Não" required><span>Não</span></label></div></div>
 <h3 class="sh">Sua situação</h3>
-<div class="yn" ><span class="q">Tem filho(s) menor(es) de 18 anos?</span><div class="seg"><label><input type="radio" name="filhos" value="Sim"><span>Sim</span></label><label><input type="radio" name="filhos" value="Não"><span>Não</span></label></div></div>
-<div class="yn" ><span class="q">Tem imóvel financiado?</span><div class="seg"><label><input type="radio" name="fin" value="Sim"><span>Sim</span></label><label><input type="radio" name="fin" value="Não"><span>Não</span></label></div></div>
-<div class="yn" ><span class="q">Tem imóvel quitado com escritura?</span><div class="seg"><label><input type="radio" name="quit" value="Sim"><span>Sim</span></label><label><input type="radio" name="quit" value="Não"><span>Não</span></label></div></div>
-<div class="yn" ><span class="q">Recebeu imóvel do governo / MCMV?</span><div class="seg"><label><input type="radio" name="gov" value="Sim"><span>Sim</span></label><label><input type="radio" name="gov" value="Não"><span>Não</span></label></div></div>
-<div class="yn" ><span class="q">Possui empréstimo, FIES ou financiamento que possa comprometer a renda?</span><div class="seg"><label><input type="radio" name="emp" value="Sim"><span>Sim</span></label><label><input type="radio" name="emp" value="Não"><span>Não</span></label></div></div>
+<div class="yn" ><span class="q">Tem filho(s) menor(es) de 18 anos?</span><div class="seg"><label><input type="radio" name="filhos" value="Sim" required><span>Sim</span></label><label><input type="radio" name="filhos" value="Não" required><span>Não</span></label></div></div>
+<div class="yn" ><span class="q">Tem imóvel financiado?</span><div class="seg"><label><input type="radio" name="fin" value="Sim" required><span>Sim</span></label><label><input type="radio" name="fin" value="Não" required><span>Não</span></label></div></div>
+<div class="yn" ><span class="q">Tem imóvel quitado com escritura?</span><div class="seg"><label><input type="radio" name="quit" value="Sim" required><span>Sim</span></label><label><input type="radio" name="quit" value="Não" required><span>Não</span></label></div></div>
+<div class="yn" ><span class="q">Recebeu imóvel do governo / MCMV?</span><div class="seg"><label><input type="radio" name="gov" value="Sim" required><span>Sim</span></label><label><input type="radio" name="gov" value="Não" required><span>Não</span></label></div></div>
+<div class="yn" ><span class="q">Possui empréstimo, FIES ou financiamento que possa comprometer a renda?</span><div class="seg"><label><input type="radio" name="emp" value="Sim" required><span>Sim</span></label><label><input type="radio" name="emp" value="Não" required><span>Não</span></label></div></div>
 <p class="snote">Seus dados são usados apenas para fazer a sua simulação. Ao enviar, um corretor da nossa equipe entra em contato com você.</p>
 <button class="btn wa" type="submit"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>Enviar para simulação</button>
 </form>
@@ -1013,8 +1013,9 @@ function rl(){document.getElementById("s-rl").textContent=couple()?"Qual a renda
 document.getElementById("s-e").addEventListener("change",rl);rl();
 F.addEventListener("submit",function(e){e.preventDefault();var bad=[];
 F.querySelectorAll(".bad").forEach(function(x){x.classList.remove("bad")});
-["s-n","s-e"].forEach(function(id){var x=document.getElementById(id);if(!x.value.trim())bad.push(x)});
-if(!cpfOk(C.value))bad.push(C);var T=document.getElementById("s-t"),M=document.getElementById("s-m");if(T.value.replace(/\D/g,"").length<10)bad.push(T);if(M.value.trim()&&!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(M.value.trim()))bad.push(M);if(!dtOk(D.value))bad.push(D);
+["s-n","s-e","s-r"].forEach(function(id){var x=document.getElementById(id);if(!x.value.trim())bad.push(x)});
+if(C.value.trim()&&!cpfOk(C.value))bad.push(C);var T=document.getElementById("s-t"),M=document.getElementById("s-m");if(T.value.replace(/\D/g,"").length<10)bad.push(T);if(M.value.trim()&&!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(M.value.trim()))bad.push(M);if(!dtOk(D.value))bad.push(D);
+F.querySelectorAll(".yn").forEach(function(y){if(y.style.display==="none")return;if(!y.querySelector("input:checked"))bad.push(y)});
 if(bad.length){bad.forEach(function(x){x.classList.add("bad")});var f=bad[0];f.scrollIntoView({block:"center",behavior:"smooth"});var inp=f.matches("input,select")?f:f.querySelector("input");if(inp)setTimeout(function(){inp.focus({preventScroll:true})},350);return}
 var d=D.value;
 var L=["Olá! Quero fazer uma simulação de financiamento.","",
