@@ -56,7 +56,7 @@
     ".wal-ov{position:fixed;inset:0;z-index:2147483000;background:rgba(15,15,20,.55);display:flex;align-items:center;justify-content:center;padding:24px;font-family:var(--f-b,system-ui,sans-serif)}" +
     ".wal-box{background:#fff;color:#1c1d22;width:min(460px,100%);border-radius:14px;padding:28px 28px 24px;box-shadow:0 24px 70px rgba(0,0,0,.35);position:relative}" +
     ".wal-x{position:absolute;top:14px;right:14px;width:34px;height:34px;border:0;border-radius:8px;background:#f1f1f5;color:#444;font-size:20px;line-height:1;cursor:pointer}" +
-    ".wal-box h2{margin:0 36px 6px 0;font-family:var(--f-d,inherit);font-size:22px;line-height:1.2;font-weight:800}" +
+    ".wal-box h2{margin:0 36px 8px 0;font-family:var(--f-d,inherit);font-size:22px;line-height:1.2;font-weight:800}" +
     ".wal-box p.s{margin:0 0 18px;font-size:15px;line-height:1.45;color:#5b5e68}" +
     ".wal-box label{display:block;font-size:13px;font-weight:600;margin:12px 0 5px}" +
     ".wal-box input{display:block;width:100%;box-sizing:border-box;height:46px;border:1px solid #d3d5dc;border-radius:8px;padding:0 12px;font-size:16px;font-family:inherit;color:#1c1d22;background:#fff}" +
@@ -84,14 +84,13 @@
       '<div class="wal-box" role="dialog" aria-modal="true" aria-labelledby="wal-t">' +
       '<button type="button" class="wal-x" aria-label="Fechar">×</button>' +
       '<h2 id="wal-t">' + tit + '</h2>' +
-      '<p class="s">' + (dk ? "Deixe seus dados e um corretor da Apart Imóveis vai chamar você no WhatsApp." : "Deixe seus dados. Em seguida você será direcionado para o WhatsApp.") + '</p>' +
       '<form novalidate>' +
       '<label for="wal-n">Nome</label><input id="wal-n" name="name" autocomplete="name" maxlength="120">' +
       '<label for="wal-t2">Telefone com DDD</label><input id="wal-t2" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(75) 99999-9999">' +
       '<label for="wal-e">E-mail <span style="font-weight:400;color:#8a8d96">(opcional)</span></label><input id="wal-e" name="email" type="email" autocomplete="email" maxlength="200">' +
       '<input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">' +
       '<div class="wal-err" id="wal-err" role="alert"></div>' +
-      '<div class="wal-act">' + (dk ? '<button type="submit" class="wal-go wal-red">Quero que um corretor me chame</button>' : '<button type="submit" class="wal-go">Continuar no WhatsApp</button>') + '</div>' +
+      '<div class="wal-act">' + (dk ? '<button type="submit" class="wal-go wal-red">Enviar</button>' : '<button type="submit" class="wal-go">Enviar</button>') + '</div>' +
       '</form></div>';
     document.body.appendChild(ov);
     var box = ov.querySelector(".wal-box"), f = ov.querySelector("form"), n = ov.querySelector("#wal-n"), t = ov.querySelector("#wal-t2"), e = ov.querySelector("#wal-e"), er = ov.querySelector("#wal-err");
@@ -125,7 +124,7 @@
       ls(KEY, JSON.stringify({ name: d.name, phone: d.phone, email: d.email }));
       ls("apart_last", slug); enviar(d);
       if (modo === "wa") { window.open(urlWA(href, d.name, slug), "_blank", "noopener"); fechar(); return; }
-      box.innerHTML = '<button type="button" class="wal-x" aria-label="Fechar">×</button><div class="wal-ok"><b>Recebemos seus dados</b><span>Um corretor da Apart Imóveis vai entrar em contato com você pelo WhatsApp em breve.</span></div>';
+      box.innerHTML = '<button type="button" class="wal-x" aria-label="Fechar">×</button><div class="wal-ok"><b>Recebemos seus dados</b><span>Em breve um corretor entra em contato.</span></div>';
       box.querySelector(".wal-x").onclick = fechar; setTimeout(fechar, 4500);
     }
     f.addEventListener("submit", function (ev) { ev.preventDefault(); concluir(dk ? "call" : "wa"); });
