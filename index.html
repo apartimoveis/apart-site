@@ -981,12 +981,18 @@ function show(i){fi=(i+lbList.length)%lbList.length;$("lb-i").src=IU(lbList[fi][
 $("lb-x").onclick=function(){$("lb").classList.remove("on")};$("lb-p").onclick=function(){show(fi-1)};$("lb-n").onclick=function(){show(fi+1)};
 document.addEventListener("keydown",function(e){if(!$("lb").classList.contains("on"))return;if(e.key==="Escape")$("lb").classList.remove("on");if(e.key==="ArrowLeft")show(fi-1);if(e.key==="ArrowRight")show(fi+1)});
 $("d-form").addEventListener("submit",function(e){e.preventDefault();var n=$("d-n").value.trim(),w=$("d-w").value.trim(),m=$("d-e").value.trim();var t="Olá! "+(n?"Me chamo "+n+". ":"")+(w?"Meu WhatsApp: "+w+". ":"")+(m?"Meu e-mail: "+m+". ":"")+"Tenho interesse no "+DET[curSlug].nome+".";window.open(WA+encodeURIComponent(t),"_blank")});
-(function(){var b=document.getElementById("ban"),s=[].slice.call(b.querySelectorAll(".sl")),d=b.querySelector(".dots"),n=0,t;
-s.forEach(function(_,i){var x=document.createElement("button");x.type="button";x.setAttribute("aria-label","Banner "+(i+1));x.onclick=function(){go(i,1)};d.appendChild(x)});
+(function(){var b=document.getElementById("ban"),s,d=b.querySelector(".dots"),n=0,t;
+function monta(){clearInterval(t);s=[].slice.call(b.querySelectorAll(".sl"));d.textContent="";s.forEach(function(_,i){var x=document.createElement("button");x.type="button";x.setAttribute("aria-label","Banner "+(i+1));x.onclick=function(){go(i,1)};d.appendChild(x)});n=0;go(0);var um=s.length<2;b.querySelector(".pv").hidden=b.querySelector(".nx").hidden=d.hidden=um;if(!um)start()}
 function go(i,man){n=(i+s.length)%s.length;s.forEach(function(e,k){e.classList.toggle("on",k===n)});[].forEach.call(d.children,function(e,k){e.classList.toggle("on",k===n)});if(man)start()}
 function start(){clearInterval(t);if(!window.matchMedia("(prefers-reduced-motion: reduce)").matches)t=setInterval(function(){go(n+1)},5500)}
 b.querySelector(".pv").onclick=function(){go(n-1,1)};b.querySelector(".nx").onclick=function(){go(n+1,1)};
-b.addEventListener("mouseenter",function(){clearInterval(t)});b.addEventListener("mouseleave",start);go(0);if(s.length<2){b.querySelector(".pv").hidden=b.querySelector(".nx").hidden=d.hidden=true}else start()})();
+b.addEventListener("mouseenter",function(){clearInterval(t)});b.addEventListener("mouseleave",function(){if(s.length>1)start()});monta();
+/* imagens escolhidas no CRM (Site > Página inicial) */
+window.apartBanner=function(lista,crm){if(!lista||!lista.length)return;var css="",pv=b.querySelector(".pv");[].slice.call(b.querySelectorAll(".sl")).forEach(function(e){e.remove()});
+lista.forEach(function(x,i){var link=x.link||"",e=document.createElement(link?"a":"div");e.className="sl"+(x.foto?" crm"+i:" "+x.k);if(link){e.href=link;if(/^https:/.test(link)){e.target="_blank";e.rel="noopener"}}else e.setAttribute("role","img");e.setAttribute("aria-label",x.nome||"Destaque");b.insertBefore(e,pv);
+var u=function(id){return"url('"+crm+"/public/site/banner/"+Number(id)+"')"};if(x.foto)css+=".ban .crm"+i+"{background-image:"+u(x.foto)+"}";if(x.cel)css+="@media(max-width:760px){.ban ."+(x.foto?"crm"+i:x.k)+"{background-image:"+u(x.cel)+"}}"});
+var st=document.getElementById("ban-crm")||document.head.appendChild(document.createElement("style"));st.id="ban-crm";st.textContent=css;monta()};
+if(window.APART_BAN)window.apartBanner(window.APART_BAN[0],window.APART_BAN[1])})();
 (function(){var L=document.getElementById("hl");if(!L)return;
 var f=new Intl.DateTimeFormat("en-US",{timeZone:"America/Bahia",weekday:"short",hour:"2-digit",minute:"2-digit",hour12:false}).formatToParts(new Date()),g={};f.forEach(function(p){g[p.type]=p.value});
 var d=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].indexOf(g.weekday),m=(+g.hour%24)*60+(+g.minute);
@@ -1040,6 +1046,6 @@ window.open("https://wa.me/"+(window.APART_NUM||"5575991154780")+"?text="+encode
 <script src="crm-pagina.js?v=3" defer></script>
 <script src="wa-lead.js?v=2" defer></script>
 <script src="chat.js" defer></script>
-<script src="site-conta.js" defer></script>
+<script src="site-conta.js?v=2" defer></script>
 </body>
 </html>

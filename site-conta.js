@@ -44,6 +44,7 @@
   fetch(CRM + "/public/site/config", { cache: "no-store" })
     .then(function (r) { return r.ok ? r.json() : null; })
     .then(function (j) {
+      if (j && j.banners) { if (window.apartBanner) window.apartBanner(j.banners, CRM); else window.APART_BAN = [j.banners, CRM]; }
       if (!j || !/^\d{10,11}$/.test(j.whatsapp || "") || !/^\d{10,11}$/.test(j.telefone || "")) return;
       cfg = j; window.APART_NUM = "55" + j.whatsapp; trocar();
       if (window.MutationObserver) new MutationObserver(trocar).observe(document.body, { childList: true, subtree: true });
