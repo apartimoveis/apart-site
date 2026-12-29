@@ -30,7 +30,13 @@
     d.semArte = Number(c.arte) < 0; /* foto do lazer é opcional */
     if (foto(c.arte)) { d.lzimg = foto(c.arte); d.lzalt = "Lazer do " + d.nome; }
     if (!d.fotosSite) d.fotosSite = d.fotos.slice();
-    d.fotos = d.fotosSite.concat(lista(c.galeria).filter(foto).map(function (id) { return [foto(id), d.nome]; }));
+    /* ordem escolhida no CRM: a primeira é a principal */
+    if (lista(c.ordem).length) {
+      d.fotos = c.ordem.map(function (k) {
+        if (typeof k === "number") return foto(k) ? [foto(k), d.nome] : null;
+        return d.fotosSite.filter(function (f) { return f[0] === k; })[0] || null;
+      }).filter(Boolean);
+    } else d.fotos = d.fotosSite.concat(lista(c.galeria).filter(foto).map(function (id) { return [foto(id), d.nome]; }));
   }
 
   /* lateral: desenha as linhas na ordem em que foram escritas no CRM, mantendo o quadro do preço */
