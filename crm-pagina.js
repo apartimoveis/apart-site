@@ -49,7 +49,7 @@
   }
 
   /* Quadradinhos: sempre na mesma ordem. Três em cima; os que passarem descem da direita para a esquerda. */
-  var ORDEM = ["Subsídio de", "Escritura gratuita", "Entrada parcelada no boleto", "Entrada parcelada", "Lazer", "Localização", "Use seu FGTS", "Minha Casa Minha Vida", "ITBI e registro grátis", "Pronto para morar", "Lançamento"];
+  var ORDEM = ["Subsídio de", "Escritura gratuita", "Entrada parcelada no boleto", "Entrada parcelada", "Entrada parcelada em 48x", "Lazer", "Localização", "Use seu FGTS", "Minha Casa Minha Vida", "ITBI e registro grátis", "Pronto para morar", "Lançamento", "Mini market", "Academia", "Lavanderia", "Lavanderia express", "Car wash", "Torres com elevadores", "Estrutura de luxo", "Espaço pet", "Alto padrão", "Entrega agora em", "Financiamento direto com a construtora"];
   function posto(x) { var i = ORDEM.indexOf(x[1]); return i < 0 ? ORDEM.length : i; }
   function ordenar() { Object.keys(DET).forEach(function (k) { if (DET[k].selos) DET[k].selos.sort(function (a, b) { return posto(a) - posto(b); }); }); }
   var estilo = document.createElement("style");
@@ -63,6 +63,19 @@
     if (d && arte) arte.style.display = d.semArte ? "none" : "";
     lateral(slug);
   }
+  /* ícones dos quadradinhos novos */
+  Object.assign(window.ICO, {
+    cart: '<path d="M3 4h2l2.4 11h10.200L20 7H6.200"/><circle cx="9" cy="19.500" r="1.500"/><circle cx="17" cy="19.500" r="1.500"/>',
+    gym: '<path d="M7 7v10M17 7v10M4 9.500v5M20 9.500v5M7 12h10"/>',
+    washer: '<rect x="5" y="3" width="14" height="18" rx="2"/><circle cx="12" cy="14" r="4"/><path d="M8 6.500h.01M11 6.500h.01"/>',
+    carwash: '<path d="M5 18v2M19 18v2M4 18v-4.500L6 10h12l2 3.500V18zM7 14.500h.01M17 14.500h.01M8 3v3M12 2v4M16 3v3"/>',
+    lift: '<rect x="5" y="3" width="14" height="18" rx="1"/><path d="M12 3v18M7.200 9.500l1.400-2 1.400 2M14 14.500l1.500 2 1.500-2"/>',
+    gem: '<path d="M6 4h12l3 5-9 11L3 9zM3 9h18M9 4l-1.500 5L12 20l4.500-11L15 4"/>',
+    paw: '<circle cx="6" cy="10" r="1.800"/><circle cx="10" cy="6" r="1.800"/><circle cx="14" cy="6" r="1.800"/><circle cx="18" cy="10" r="1.800"/><path d="M12 11c3 0 5.500 3.500 5.500 6 0 1.500-1 2.500-2.500 2.500-1.200 0-1.900-.6-3-.6s-1.800.6-3 .6c-1.500 0-2.500-1-2.500-2.500 0-2.500 2.500-6 5.500-6z"/>',
+    crown: '<path d="M3 8l4.500 4L12 5l4.500 7L21 8l-2 11H5z"/>',
+    cal: '<rect x="4" y="5" width="16" height="16" rx="2"/><path d="M4 10h16M8 3v4M16 3v4M9 15.500l2 2 4-4"/>',
+    hand: '<path d="M3 11l4-4 5 2 5-2 4 4-4 5M3 11l6 7c1 1 2.500.5 2.800-.5 1 1 2.500.8 3-.2 1 .5 2-.2 2.200-1.300M12 9l-3 3c1 1.500 3 1.200 4.500-.5l3.500 3.500"/>',
+    bolt: '<rect x="4" y="5" width="12" height="16" rx="2"/><circle cx="10" cy="15" r="3.500"/><path d="M7 8h.01M19 2l-3 5h4l-3 5"/>' });
   ordenar();
   var abrir = window.openDet;
   window.openDet = function (slug) { var ok = abrir(slug); if (ok) arrumar(slug); return ok; };
