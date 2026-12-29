@@ -9,6 +9,9 @@
     bld: '<path d="M5 21V4h9v17M14 9h5v12M8 8h3M8 12h3M8 16h3M3 21h18"/>',
     pin: '<path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/>'
   };
+  /* abas da página inicial em que o imóvel aparece: o que foi marcado no CRM; sem marcação, a do tipo */
+  var ABAS = ["Via pública", "Condomínio", "Alto padrão"];
+  function abas(card, padrao) { var m = lista(card && card.abas).filter(function (x) { return ABAS.indexOf(x) >= 0; }); return m.length ? m : [padrao]; }
   function txt(v) { return typeof v === "string" && v.trim() ? v.trim() : ""; }
   function lista(v) { return Array.isArray(v) ? v.filter(Boolean) : []; }
   function foto(id) { return Number(id) > 0 ? CRM + "/public/catalogo/foto/" + Number(id) : ""; }
@@ -177,7 +180,8 @@
     /* aluguel: etiqueta de outra cor; sem nome de condomínio, o card mostra só o código e o bairro */
     var aluguel = selo === "Aluguel", semNome = card.nome === "";
     if (aluguel) DET[slug].aluguel = true;
-    IMOVEIS.push({ nome: nome, tag: txt(card.nome) || nome, slug: slug, foto: capa, bairro: bairro, constr: txt(it.construtora), cat: selo === "Alto padrão" ? "Alto padrão" : /via pública|loteamento/i.test(selo) ? (/via/i.test(selo) ? "Via pública" : "Lotes") : "Condomínio",
+    var cat = selo === "Alto padrão" ? "Alto padrão" : /via pública|loteamento/i.test(selo) ? (/via/i.test(selo) ? "Via pública" : "Lotes") : "Condomínio";
+    IMOVEIS.push({ nome: nome, tag: txt(card.nome) || nome, slug: slug, foto: capa, bairro: bairro, constr: txt(it.construtora), cat: cat, cats: abas(card, cat),
       tipo: /^lote/i.test(selo) ? "Lote" : /^casa/i.test(selo) ? "Casa" : "Apartamento", q: quartos, preco: txt(c.preco), badge: selo, linha: "", cod: cod, semNome: semNome, neg: aluguel ? "ALUGUEL" : "COMPRA" });
     if (it.vendido) { VENDIDOS[slug] = 1; }
     var fim = {}; for (var k in c) fim[k] = c[k];
@@ -203,7 +207,7 @@
         if (!j || !j.conteudo) return;
         aplicar(slug, j.conteudo);
         var card = j.conteudo.card;
-        if (card) IMOVEIS.forEach(function (i) { if (i.slug !== slug) return; if (txt(card.selo)) { i.badge = txt(card.selo); if (i.badge === "Alto padrão") i.cat = "Alto padrão"; if (i.badge === "Aluguel") i.neg = "ALUGUEL"; } if (card.nome === "") i.semNome = true; if (txt(card.nome) && txt(card.nome) !== i.nome) i.tag = txt(card.nome); if (txt(card.bairro)) i.bairro = txt(card.bairro); if (foto((j.conteudo.ordem || [])[0])) i.foto = foto(j.conteudo.ordem[0]); });
+        if (card) IMOVEIS.forEach(function (i) { if (i.slug !== slug) return; if (txt(card.selo)) { i.badge = txt(card.selo); if (i.badge === "Alto padrão") i.cat = "Alto padrão"; if (i.badge === "Aluguel") i.neg = "ALUGUEL"; } i.cats = abas(card, i.cat); if (card.nome === "") i.semNome = true; if (txt(card.nome) && txt(card.nome) !== i.nome) i.tag = txt(card.nome); if (txt(card.bairro)) i.bairro = txt(card.bairro); if (foto((j.conteudo.ordem || [])[0])) i.foto = foto(j.conteudo.ordem[0]); });
         ordenar();
         if (typeof render === "function") render();
         redesenhar(slug);

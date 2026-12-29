@@ -376,7 +376,7 @@ body.ps .pg,body.pc .pg{min-height:0!important;padding-bottom:300px!important}
 .cb .spec{flex-wrap:wrap}
 .cb .price{margin-top:auto!important}.cb .spec{gap:4px 16px!important}
 .cb .spec{gap:2px 16px!important}.cb .spec .bd{gap:0}
-.card .badge{border-radius:8px!important}.card .badge.alug{background:#1F5FBF;color:#fff}body.det.alug #simulacao{display:none}
+.card .badge{border-radius:8px!important}.card .badge.alto{top:50px;background:#1d1a1b;color:#f3d58a}.card .badge.alug{background:#1F5FBF;color:#fff}body.det.alug #simulacao{display:none}
 .cb .spec .ln{font-size:14.5px;white-space:normal;letter-spacing:0}
 @media(min-width:1200px){.head{flex-wrap:nowrap}.head .tabs{flex-wrap:nowrap;flex:none}}
 .head h2{font-size:clamp(30px,4.6vw,50px)!important}
@@ -844,7 +844,7 @@ var IC_AREA='<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 
 var showAll=false;
 function render(){
   var nm=($("f-nome").value||"").trim().toLowerCase(),b=$("f-bairro").value,c=$("f-constr").value,q=+$("f-quartos").value,tp=$("f-tipo").value,ng=$("f-neg").value,cod=($("f-cod").value||"").trim();
-  var all=IMOVEIS.filter(function(i){return (!nm||i.nome.toLowerCase().indexOf(nm)>-1)&&(cat==="todos"||(cat==="fav"?isFav(i.nome):i.cat===cat))&&(tp==="todos"||i.tipo===tp)&&(ng==="todos"||(i.neg||"COMPRA")===ng)&&(!cod||i.cod===parseInt(cod,10))&&(b==="todos"||i.bairro===b)&&(c==="todos"||i.constr===c)&&i.q>=q});
+  var all=IMOVEIS.filter(function(i){return (!nm||i.nome.toLowerCase().indexOf(nm)>-1)&&(cat==="todos"||(cat==="fav"?isFav(i.nome):(i.cats||[i.cat]).indexOf(cat)>-1))&&(tp==="todos"||i.tipo===tp)&&(ng==="todos"||(i.neg||"COMPRA")===ng)&&(!cod||i.cod===parseInt(cod,10))&&(b==="todos"||i.bairro===b)&&(c==="todos"||i.constr===c)&&i.q>=q});
   var filt=!!(nm||cod||b!=="todos"||c!=="todos"||q>0||tp!=="todos"||ng!=="todos"||cat!=="todos"),LIM=9,l=(filt||showAll)?all:all.slice(0,LIM);
   var mb=$("vermais");mb.hidden=filt||all.length<=LIM;mb.textContent=showAll?"VER MENOS":"VER MAIS IMÓVEIS";
   $("grid").innerHTML=l.length?l.map(function(i){
@@ -852,7 +852,7 @@ function render(){
     var spec=i.linha?('<span class="ln">'+esc(i.linha)+'</span>'+(i.linha2?'<span class="ln">'+esc(i.linha2)+'</span>':'')):(i.tipo?'<span class="tp">'+esc(i.tipo)+"</span>":"")+[i.q?i.q+"/4":""].filter(Boolean).map(function(s){return '<span class="bd">'+esc(s)+"</span>"}).join("");
     var pic=i.foto?'<img src="'+i.foto+'" alt="'+esc(i.nome+(i.tipo?", "+i.tipo.toLowerCase():"")+(i.neg==="ALUGUEL"?" para alugar":" à venda")+" em Feira de Santana")+'" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">':'<svg viewBox="0 0 556 600" aria-hidden="true"><use href="#icon"/></svg><small>Foto do imóvel</small>';
     var more=i.slug?'<a class="btn red" href="#imovel-'+i.slug+'">Ver detalhes e fotos</a>':'';
-    return '<article class="card"><div class="pic"><button type="button" class="fav'+(isFav(i.nome)?' on':'')+'" data-n="'+esc(i.nome)+'" aria-pressed="'+isFav(i.nome)+'" aria-label="Salvar '+esc(i.nome)+' nos favoritos">'+HEART+'</button><span class="badge b'+(CATS.indexOf(i.cat)%3+1)+(i.neg==="ALUGUEL"?" alug":"")+'" style="z-index:1">'+esc(i.badge||i.cat)+'</span>'+pic+(i.slug?'<div class="pbot"><span class="stt2">'+pad(i.cod)+'</span>'+(i.semNome?'':'<span class="stt2">'+esc(i.tag||i.nome)+'</span>')+(i.bairro?'<span class="stt2">Bairro '+esc(i.bairro)+'</span>':'')+'</div></div><div class="cb cb1"><a class="btn red" href="#imovel-'+i.slug+'">Ver mais detalhes</a></div></article>':'<span class="stt">CÓD. '+pad(i.cod)+'</span>'+'</div><div class="cb"><h3'+(i.nome.length>20?' class="long"':'')+'>'+esc(i.nome)+'</h3>'+(i.bairro&&!i.linha?'<div class="meta">Bairro '+esc(i.bairro)+'</div>':'')+'<div class="spec">'+(i.linha?'':'<span>'+(i.neg==="ALUGUEL"?"ALUGUEL":"VENDA")+'</span>')+spec+'</div>'+''+'<div class="price">'+(/^R\$/.test(i.preco)?"<small>A partir de</small>":"")+"<b>"+esc(i.preco).replace(/^R\$\s*/,'<span class="rs">R$</span>')+'</b></div>'+more+'<a class="btn '+(more?'line':'red')+'" href="https://wa.me/5575991154780?text='+msg+'" target="_blank" rel="noopener">Falar com um corretor</a></div></article>');
+    return '<article class="card"><div class="pic"><button type="button" class="fav'+(isFav(i.nome)?' on':'')+'" data-n="'+esc(i.nome)+'" aria-pressed="'+isFav(i.nome)+'" aria-label="Salvar '+esc(i.nome)+' nos favoritos">'+HEART+'</button><span class="badge b'+(CATS.indexOf(i.cat)%3+1)+(i.neg==="ALUGUEL"?" alug":"")+'" style="z-index:1">'+esc(i.badge||i.cat)+'</span>'+((i.cats||[]).indexOf("Alto padrão")>-1&&i.badge!=="Alto padrão"?'<span class="badge alto" style="z-index:1">Alto padrão</span>':'')+pic+(i.slug?'<div class="pbot"><span class="stt2">'+pad(i.cod)+'</span>'+(i.semNome?'':'<span class="stt2">'+esc(i.tag||i.nome)+'</span>')+(i.bairro?'<span class="stt2">Bairro '+esc(i.bairro)+'</span>':'')+'</div></div><div class="cb cb1"><a class="btn red" href="#imovel-'+i.slug+'">Ver mais detalhes</a></div></article>':'<span class="stt">CÓD. '+pad(i.cod)+'</span>'+'</div><div class="cb"><h3'+(i.nome.length>20?' class="long"':'')+'>'+esc(i.nome)+'</h3>'+(i.bairro&&!i.linha?'<div class="meta">Bairro '+esc(i.bairro)+'</div>':'')+'<div class="spec">'+(i.linha?'':'<span>'+(i.neg==="ALUGUEL"?"ALUGUEL":"VENDA")+'</span>')+spec+'</div>'+''+'<div class="price">'+(/^R\$/.test(i.preco)?"<small>A partir de</small>":"")+"<b>"+esc(i.preco).replace(/^R\$\s*/,'<span class="rs">R$</span>')+'</b></div>'+more+'<a class="btn '+(more?'line':'red')+'" href="https://wa.me/5575991154780?text='+msg+'" target="_blank" rel="noopener">Falar com um corretor</a></div></article>');
   }).join(""):'<div class="empty">'+(cat==="fav"?"Você ainda não salvou nenhum imóvel. Toque no coração de um imóvel para guardá-lo aqui.":"Nenhum imóvel com esses filtros. Fale com a gente no WhatsApp e procuramos para você.")+'</div>';
   var tabs=[["todos","Todos"]].concat(CATS.filter(function(x){return x!=="Lotes"}).map(function(x){return [x,x]})).concat([["fav","Favoritos"+(FAV.length?" ("+FAV.length+")":"")]]);
   $("tabs").innerHTML=tabs.map(function(t){return '<button class="tab'+(t[0]==="fav"?" ftab":"")+'" type="button" data-f="'+t[0]+'" aria-pressed="'+(cat===t[0])+'">'+(t[0]==="fav"?HEART:"")+t[1]+'</button>'}).join("");
@@ -1043,7 +1043,7 @@ window.open("https://wa.me/"+(window.APART_NUM||"5575991154780")+"?text="+encode
 })();
 </script>
 
-<script src="crm-pagina.js?v=5" defer></script>
+<script src="crm-pagina.js?v=6" defer></script>
 <script src="wa-lead.js?v=2" defer></script>
 <script src="chat.js" defer></script>
 <script src="site-conta.js?v=3" defer></script>
