@@ -19,7 +19,7 @@
     if (Array.isArray(c.linhas)) d.linhasCrm = c.linhas.filter(function (x) { return x && txt(x[1]); });
     if (lista(c.lazer).length) { d.lazer = lista(c.lazer); d.lzCols = false; }
     if (txt(c.preco)) {
-      d.valor = ["A partir de", txt(c.preco)];
+      d.valor = [d.aluguel ? "Valor do aluguel" : "A partir de", txt(c.preco)];
       IMOVEIS.forEach(function (i) { if (i.slug === slug) i.preco = txt(c.preco); });
     }
     if (lista(c.texto).length) { d.texto = lista(c.texto); d.seoD = d.seoD || d.texto[0]; }
@@ -139,6 +139,7 @@
     washer: '<rect x="5" y="3" width="14" height="18" rx="2"/><circle cx="12" cy="14" r="4"/><path d="M8 6.500h.01M11 6.500h.01"/>',
     carwash: '<path d="M5 18v2M19 18v2M4 18v-4.500L6 10h12l2 3.500V18zM7 14.500h.01M17 14.500h.01M8 3v3M12 2v4M16 3v3"/>',
     lift: '<rect x="5" y="3" width="14" height="18" rx="1"/><path d="M12 3v18M7.200 9.500l1.400-2 1.400 2M14 14.500l1.500 2 1.500-2"/>',
+    shield: '<path d="M12 3l8 3v6c0 4.5-3.2 7.8-8 9-4.8-1.2-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/>',
     gem: '<path d="M6 4h12l3 5-9 11L3 9zM3 9h18M9 4l-1.500 5L12 20l4.500-11L15 4"/>',
     paw: '<circle cx="6" cy="10" r="1.800"/><circle cx="10" cy="6" r="1.800"/><circle cx="14" cy="6" r="1.800"/><circle cx="18" cy="10" r="1.800"/><path d="M12 11c3 0 5.500 3.500 5.500 6 0 1.500-1 2.500-2.500 2.500-1.200 0-1.900-.6-3-.6s-1.800.6-3 .6c-1.500 0-2.500-1-2.500-2.500 0-2.500 2.500-6 5.500-6z"/>',
     crown: '<path d="M3 8l4.500 4L12 5l4.500 7L21 8l-2 11H5z"/>',
@@ -172,8 +173,11 @@
       end: [txt(rua[0]) || nome, txt(rua[1]).indexOf(" - ") > 0 ? rua[1] : (txt(rua[1]) || bairro || "Centro") + " - Bahia", txt(rua[2]) || "Feira de Santana/BA"],
       mapaUrl: "https://maps.google.com/?q=" + encodeURIComponent(nome + ", " + (bairro || "") + ", Feira de Santana - BA") };
     var cod = parseInt(it.codigo, 10) || 0;
-    IMOVEIS.push({ nome: nome, tag: txt(card.nome) || nome, slug: slug, foto: capa, bairro: bairro, constr: txt(it.construtora), cat: /via pública|loteamento/i.test(selo) ? (/via/i.test(selo) ? "Via pública" : "Lotes") : "Condomínio",
-      tipo: /^lote/i.test(selo) ? "Lote" : /^casa/i.test(selo) ? "Casa" : "Apartamento", q: quartos, preco: txt(c.preco), badge: selo, linha: "", cod: cod });
+    /* aluguel: etiqueta de outra cor; sem nome de condomínio, o card mostra só o código e o bairro */
+    var aluguel = selo === "Aluguel", semNome = card.nome === "";
+    if (aluguel) DET[slug].aluguel = true;
+    IMOVEIS.push({ nome: nome, tag: txt(card.nome) || nome, slug: slug, foto: capa, bairro: bairro, constr: txt(it.construtora), cat: selo === "Alto padrão" ? "Alto padrão" : /via pública|loteamento/i.test(selo) ? (/via/i.test(selo) ? "Via pública" : "Lotes") : "Condomínio",
+      tipo: /^lote/i.test(selo) ? "Lote" : /^casa/i.test(selo) ? "Casa" : "Apartamento", q: quartos, preco: txt(c.preco), badge: selo, linha: "", cod: cod, semNome: semNome, neg: aluguel ? "ALUGUEL" : "COMPRA" });
     if (it.vendido) { VENDIDOS[slug] = 1; }
     var fim = {}; for (var k in c) fim[k] = c[k];
     delete fim.end; delete fim.capa; /* já tratados acima */
@@ -198,7 +202,7 @@
         if (!j || !j.conteudo) return;
         aplicar(slug, j.conteudo);
         var card = j.conteudo.card;
-        if (card) IMOVEIS.forEach(function (i) { if (i.slug !== slug) return; if (txt(card.selo)) i.badge = txt(card.selo); if (txt(card.nome) && txt(card.nome) !== i.nome) i.tag = txt(card.nome); if (txt(card.bairro)) i.bairro = txt(card.bairro); if (foto((j.conteudo.ordem || [])[0])) i.foto = foto(j.conteudo.ordem[0]); });
+        if (card) IMOVEIS.forEach(function (i) { if (i.slug !== slug) return; if (txt(card.selo)) { i.badge = txt(card.selo); if (i.badge === "Alto padrão") i.cat = "Alto padrão"; if (i.badge === "Aluguel") i.neg = "ALUGUEL"; } if (card.nome === "") i.semNome = true; if (txt(card.nome) && txt(card.nome) !== i.nome) i.tag = txt(card.nome); if (txt(card.bairro)) i.bairro = txt(card.bairro); if (foto((j.conteudo.ordem || [])[0])) i.foto = foto(j.conteudo.ordem[0]); });
         ordenar();
         if (typeof render === "function") render();
         redesenhar(slug);

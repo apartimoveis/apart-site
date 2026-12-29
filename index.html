@@ -376,7 +376,7 @@ body.ps .pg,body.pc .pg{min-height:0!important;padding-bottom:300px!important}
 .cb .spec{flex-wrap:wrap}
 .cb .price{margin-top:auto!important}.cb .spec{gap:4px 16px!important}
 .cb .spec{gap:2px 16px!important}.cb .spec .bd{gap:0}
-.card .badge{border-radius:8px!important}
+.card .badge{border-radius:8px!important}.card .badge.alug{background:#1F5FBF;color:#fff}body.det.alug #simulacao{display:none}
 .cb .spec .ln{font-size:14.5px;white-space:normal;letter-spacing:0}
 @media(min-width:1200px){.head{flex-wrap:nowrap}.head .tabs{flex-wrap:nowrap;flex:none}}
 .head h2{font-size:clamp(30px,4.6vw,50px)!important}
@@ -850,9 +850,9 @@ function render(){
   $("grid").innerHTML=l.length?l.map(function(i){
     var msg=encodeURIComponent("Olá! Tenho interesse no "+i.nome+".");
     var spec=i.linha?('<span class="ln">'+esc(i.linha)+'</span>'+(i.linha2?'<span class="ln">'+esc(i.linha2)+'</span>':'')):(i.tipo?'<span class="tp">'+esc(i.tipo)+"</span>":"")+[i.q?i.q+"/4":""].filter(Boolean).map(function(s){return '<span class="bd">'+esc(s)+"</span>"}).join("");
-    var pic=i.foto?'<img src="'+i.foto+'" alt="'+esc(i.nome+(i.tipo?", "+i.tipo.toLowerCase():"")+" à venda em Feira de Santana")+'" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">':'<svg viewBox="0 0 556 600" aria-hidden="true"><use href="#icon"/></svg><small>Foto do imóvel</small>';
+    var pic=i.foto?'<img src="'+i.foto+'" alt="'+esc(i.nome+(i.tipo?", "+i.tipo.toLowerCase():"")+(i.neg==="ALUGUEL"?" para alugar":" à venda")+" em Feira de Santana")+'" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">':'<svg viewBox="0 0 556 600" aria-hidden="true"><use href="#icon"/></svg><small>Foto do imóvel</small>';
     var more=i.slug?'<a class="btn red" href="#imovel-'+i.slug+'">Ver detalhes e fotos</a>':'';
-    return '<article class="card"><div class="pic"><button type="button" class="fav'+(isFav(i.nome)?' on':'')+'" data-n="'+esc(i.nome)+'" aria-pressed="'+isFav(i.nome)+'" aria-label="Salvar '+esc(i.nome)+' nos favoritos">'+HEART+'</button><span class="badge b'+(CATS.indexOf(i.cat)%3+1)+'" style="z-index:1">'+esc(i.badge||i.cat)+'</span>'+pic+(i.slug?'<div class="pbot"><span class="stt2">'+pad(i.cod)+'</span><span class="stt2">'+esc(i.tag||i.nome)+'</span>'+(i.bairro?'<span class="stt2">Bairro '+esc(i.bairro)+'</span>':'')+'</div></div><div class="cb cb1"><a class="btn red" href="#imovel-'+i.slug+'">Ver mais detalhes</a></div></article>':'<span class="stt">CÓD. '+pad(i.cod)+'</span>'+'</div><div class="cb"><h3'+(i.nome.length>20?' class="long"':'')+'>'+esc(i.nome)+'</h3>'+(i.bairro&&!i.linha?'<div class="meta">Bairro '+esc(i.bairro)+'</div>':'')+'<div class="spec">'+(i.linha?'':'<span>'+(i.neg==="ALUGUEL"?"ALUGUEL":"VENDA")+'</span>')+spec+'</div>'+''+'<div class="price">'+(/^R\$/.test(i.preco)?"<small>A partir de</small>":"")+"<b>"+esc(i.preco).replace(/^R\$\s*/,'<span class="rs">R$</span>')+'</b></div>'+more+'<a class="btn '+(more?'line':'red')+'" href="https://wa.me/5575991154780?text='+msg+'" target="_blank" rel="noopener">Falar com um corretor</a></div></article>');
+    return '<article class="card"><div class="pic"><button type="button" class="fav'+(isFav(i.nome)?' on':'')+'" data-n="'+esc(i.nome)+'" aria-pressed="'+isFav(i.nome)+'" aria-label="Salvar '+esc(i.nome)+' nos favoritos">'+HEART+'</button><span class="badge b'+(CATS.indexOf(i.cat)%3+1)+(i.neg==="ALUGUEL"?" alug":"")+'" style="z-index:1">'+esc(i.badge||i.cat)+'</span>'+pic+(i.slug?'<div class="pbot"><span class="stt2">'+pad(i.cod)+'</span>'+(i.semNome?'':'<span class="stt2">'+esc(i.tag||i.nome)+'</span>')+(i.bairro?'<span class="stt2">Bairro '+esc(i.bairro)+'</span>':'')+'</div></div><div class="cb cb1"><a class="btn red" href="#imovel-'+i.slug+'">Ver mais detalhes</a></div></article>':'<span class="stt">CÓD. '+pad(i.cod)+'</span>'+'</div><div class="cb"><h3'+(i.nome.length>20?' class="long"':'')+'>'+esc(i.nome)+'</h3>'+(i.bairro&&!i.linha?'<div class="meta">Bairro '+esc(i.bairro)+'</div>':'')+'<div class="spec">'+(i.linha?'':'<span>'+(i.neg==="ALUGUEL"?"ALUGUEL":"VENDA")+'</span>')+spec+'</div>'+''+'<div class="price">'+(/^R\$/.test(i.preco)?"<small>A partir de</small>":"")+"<b>"+esc(i.preco).replace(/^R\$\s*/,'<span class="rs">R$</span>')+'</b></div>'+more+'<a class="btn '+(more?'line':'red')+'" href="https://wa.me/5575991154780?text='+msg+'" target="_blank" rel="noopener">Falar com um corretor</a></div></article>');
   }).join(""):'<div class="empty">'+(cat==="fav"?"Você ainda não salvou nenhum imóvel. Toque no coração de um imóvel para guardá-lo aqui.":"Nenhum imóvel com esses filtros. Fale com a gente no WhatsApp e procuramos para você.")+'</div>';
   var tabs=[["todos","Todos"]].concat(CATS.filter(function(x){return x!=="Lotes"}).map(function(x){return [x,x]})).concat([["fav","Favoritos"+(FAV.length?" ("+FAV.length+")":"")]]);
   $("tabs").innerHTML=tabs.map(function(t){return '<button class="tab'+(t[0]==="fav"?" ftab":"")+'" type="button" data-f="'+t[0]+'" aria-pressed="'+(cat===t[0])+'">'+(t[0]==="fav"?HEART:"")+t[1]+'</button>'}).join("");
@@ -932,7 +932,7 @@ var ICO={pin:'<path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circ
 var ci=0,fi=0,fotos=[],plList=[],lbList=[],curSlug="";
 function openDet(slug){
   var d=DET[slug];if(!d)return false;curSlug=slug;
-  document.body.classList.add("det");
+  document.body.classList.add("det");document.body.classList.toggle("alug",!!d.aluguel);
   $("d-hero").style.backgroundImage="url('"+d.capa+"')";
   $("d-nome").textContent=d.nome;$("d-loc").textContent="";$("d-by").textContent=d.constr?d.constr.toUpperCase():"";
   var SI={coin:'<circle cx="12" cy="12" r="9"/><path d="M14.5 9.2c-.5-.8-1.4-1.2-2.5-1.2-1.4 0-2.4.7-2.4 1.8 0 2.5 5 1.2 5 3.7 0 1.1-1.1 1.9-2.6 1.9-1.1 0-2.100-.4-2.700-1.200M12 6.500V8M12 16v1.500"/>',doc:'<path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 14l2 2 4-4"/>',bar:'<path d="M4 6v12M7 6v12M10 6v12M14 6v12M17 6v12M20 6v12" stroke-width="1.800"/>',home:'<path d="M3 11l9-7 9 7M5 10v10h14V10M10 20v-6h4v6"/>',pin:ICO.pin,wave:'<path d="M3 15c2 0 2-2 4.500-2s2.500 2 4.500 2 2.500-2 4.500-2 2.500 2 4.500 2M3 20c2 0 2-2 4.500-2s2.500 2 4.500 2 2.500-2 4.500-2 2.500 2 4.500 2M8 12V5a2 2 0 0 1 4 0M12 12V5"/>'};
@@ -1043,7 +1043,7 @@ window.open("https://wa.me/"+(window.APART_NUM||"5575991154780")+"?text="+encode
 })();
 </script>
 
-<script src="crm-pagina.js?v=3" defer></script>
+<script src="crm-pagina.js?v=4" defer></script>
 <script src="wa-lead.js?v=2" defer></script>
 <script src="chat.js" defer></script>
 <script src="site-conta.js?v=2" defer></script>
