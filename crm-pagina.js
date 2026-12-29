@@ -161,12 +161,44 @@
     })
     .catch(function () {});
 
+  /* Imóveis adicionados pelo CRM: entram o card e a página, só o que foi publicado. */
+  function novo(it) {
+    var c = it.conteudo || {}, slug = it.slug;
+    if (!slug || DET[slug] || !lista(c.ordem).map(foto).filter(Boolean).length) return;
+    var card = c.card || {}, selo = txt(card.selo) || "Apartamento em condomínio", nome = txt(it.nome) || txt(c.titulo);
+    var bairro = txt(card.bairro) || txt(it.bairro), capa = foto(c.ordem.filter(foto)[0]), end = lista(c.end), rua = Array.isArray(c.end) ? c.end : [];
+    var quartos = 0; lista(c.linhas).forEach(function (l) { var m = /^(\d+) quartos?/i.exec(l[1] || ""); if (m) quartos = +m[1]; });
+    DET[slug] = { nome: nome, bairro: bairro, constr: txt(it.construtora), capa: capa, fatos: [], fotos: [], opcoes: [{ it: [] }], texto: [""], lazer: [], selos: [], local: { img: "", t: [] },
+      end: [txt(rua[0]) || nome, txt(rua[1]).indexOf(" - ") > 0 ? rua[1] : (txt(rua[1]) || bairro || "Centro") + " - Bahia", txt(rua[2]) || "Feira de Santana/BA"],
+      mapaUrl: "https://maps.google.com/?q=" + encodeURIComponent(nome + ", " + (bairro || "") + ", Feira de Santana - BA") };
+    var cod = parseInt(it.codigo, 10) || 0;
+    IMOVEIS.push({ nome: nome, tag: txt(card.nome) || nome, slug: slug, foto: capa, bairro: bairro, constr: txt(it.construtora), cat: /via pública|loteamento/i.test(selo) ? (/via/i.test(selo) ? "Via pública" : "Lotes") : "Condomínio",
+      tipo: /^lote/i.test(selo) ? "Lote" : /^casa/i.test(selo) ? "Casa" : "Apartamento", q: quartos, preco: txt(c.preco), badge: selo, linha: "", cod: cod });
+    if (it.vendido) { VENDIDOS[slug] = 1; }
+    var fim = {}; for (var k in c) fim[k] = c[k];
+    delete fim.end; delete fim.capa; /* já tratados acima */
+    aplicar(slug, fim);
+  }
+  fetch(CRM + "/public/site/imoveis", { cache: "no-store" })
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (j) {
+      if (!j || !j.items || !j.items.length) return;
+      j.items.forEach(novo);
+      /* o card também usa o nome curto, o tipo e o bairro escolhidos no CRM */
+      ordenar();
+      if (typeof render === "function") render();
+      redesenhar(location.hash.replace("#imovel-", ""));
+    })
+    .catch(function () {});
+
   Object.keys(TIPOS).forEach(function (slug) {
     fetch(CRM + "/public/catalogo/" + slug, { cache: "no-store" })
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (j) {
         if (!j || !j.conteudo) return;
         aplicar(slug, j.conteudo);
+        var card = j.conteudo.card;
+        if (card) IMOVEIS.forEach(function (i) { if (i.slug !== slug) return; if (txt(card.selo)) i.badge = txt(card.selo); if (txt(card.nome) && txt(card.nome) !== i.nome) i.tag = txt(card.nome); if (txt(card.bairro)) i.bairro = txt(card.bairro); if (foto((j.conteudo.ordem || [])[0])) i.foto = foto(j.conteudo.ordem[0]); });
         ordenar();
         if (typeof render === "function") render();
         redesenhar(slug);
