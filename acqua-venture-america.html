@@ -865,6 +865,7 @@ $("f-nome").addEventListener("input",render);$("f-cod").addEventListener("input"
 $("busca").addEventListener("submit",function(e){e.preventDefault();if(cat!=="fav")cat=$("f-cat").value||"todos";render();$("catalogo").scrollIntoView({behavior:"smooth"})});
 render();
 
+function IU(n,t){return /^https?:/.test(n)?n:"img/"+n+(t||"")+".jpg"}
 var DET={"atlanta-ii":{nome:"Atlanta Residence Park 2",bairro:"SIM",constr:"",capa:"img/atl-aerea.jpg",ico:["pin","bed","area","area","car","bld"],
  fatos:[["Localização","SIM"],["Quartos","2 quartos"],["Área construída","40,08 m²"],["Terreno","100,75 m² (6,5 x 15,5 m)"],["Garagem","Para 2 carros"],["Unidades","600 unidades"]],
  texto:["O Atlanta Residence Park 2 é um condomínio com 600 unidades no bairro SIM, em Feira de Santana. São casas e apartamentos de 2 quartos, com parque aquático, academia e lazer completo.","A casa tem 2 quartos, garagem para 2 carros e 40,08 m² de área construída, em terreno de 100,75 m² (6,5 m x 15,5 m).","O apartamento tem 2 quartos e varanda, a partir de 41,41 m² de área construída. Há opção com terreno de 23,20 m².","Valores a partir de R$ 217.990. Fale com um corretor para fazer a sua simulação de financiamento."],
@@ -950,7 +951,7 @@ function openDet(slug){
   
   var nw=!!d.end;$("d-loc-oldw").style.display=nw?"none":"";document.querySelector(".splitl").style.display=nw?"":"none";document.querySelector(".split").style.gridTemplateColumns=nw?"":"1fr";$("d-loc-new").style.display=nw?"":"none";if(nw){$("d-end1").textContent=d.end[0]+" - "+d.end[1].split(" - ")[0];$("d-end2").textContent=d.end[2]+" - "+d.end[1].split(" - ")[1];$("d-ver").href=d.mapaUrl}else $("d-local").src="img/"+d.local.img+".jpg";$("d-local-t").innerHTML=d.local.t.map(function(t){return "<p>"+esc(t)+"</p>"}).join("");var lt=$("d-loc-txt");if(lt)lt.innerHTML=(nw&&d.locTxt)?d.local.t.map(function(t){return "<p>"+esc(t)+"</p>"}).join(""):"";
   var lzi=$("d-lzimg");if(lzi){if(d.lzimg){lzi.style.setProperty("background-image","url("+d.lzimg+")","important");lzi.setAttribute("aria-label",d.lzalt||"")}else{lzi.style.removeProperty("background-image");lzi.setAttribute("aria-label","Mais lazer e segurança é mais liberdade para sua família")}$("d-lazer").style.setProperty("grid-template-rows","repeat("+Math.ceil(d.lazer.length/2)+",auto)","important")}$("d-cta-t").innerHTML=d.ctaT||("Gostou do<br>"+esc(d.nome)+"?");$("d-cta-a").href=WA+encodeURIComponent("Olá! Quero saber o valor e as condições do "+d.nome+".");
-  $("d-gal").innerHTML=fotos.map(function(f,i){return '<button type="button" data-i="'+i+'"'+(i===0?' class="first"':'')+' aria-label="Ampliar: '+esc(f[1])+'"><img loading="lazy" src="img/'+f[0]+(i===0?"":"-t")+'.jpg" alt="'+esc(f[1])+'"><span>'+esc(f[1])+'</span></button>'}).join("");
+  $("d-gal").innerHTML=fotos.map(function(f,i){return '<button type="button" data-i="'+i+'"'+(i===0?' class="first"':'')+' aria-label="Ampliar: '+esc(f[1])+'"><img loading="lazy" src="'+IU(f[0],i===0?"":"-t")+'" alt="'+esc(f[1])+'"><span>'+esc(f[1])+'</span></button>'}).join("");
   window.scrollTo(0,0);return true;
 }
 var T0=document.title,M=document.querySelector('meta[name="description"]'),D0=M?M.content:"";
@@ -971,13 +972,13 @@ $("d-gal").addEventListener("click",function(e){var b=e.target.closest("button")
 
 $("d-local-b").onclick=function(){lbList=[[DET[curSlug].local.img,"Localização"]];show(0)};
 
-function showCar(){var f=fotos[ci];if(!f)return;var im=$("d-ci");im.src="img/"+f[0]+".jpg";im.alt=f[1];im.className=/planta|implantacao/.test(f[0])?"ct":"";$("d-cc").textContent=f[1]+"  ·  "+(ci+1)+"/"+fotos.length;var nx=fotos[(ci+1)%fotos.length];if(nx){var pi=new Image();pi.src="img/"+nx[0]+".jpg"}}
+function showCar(){var f=fotos[ci];if(!f)return;var im=$("d-ci");im.src=IU(f[0]);im.alt=f[1];im.className=/planta|implantacao/.test(f[0])?"ct":"";$("d-cc").textContent=f[1]+"  ·  "+(ci+1)+"/"+fotos.length;var nx=fotos[(ci+1)%fotos.length];if(nx){var pi=new Image();pi.src=IU(nx[0])}}
 function carGo(n){ci=(ci+n+fotos.length)%fotos.length;showCar()}
 $("d-cp").onclick=function(e){e.stopPropagation();carGo(-1)};$("d-cn").onclick=function(e){e.stopPropagation();carGo(1)};
 $("d-ci").onclick=function(){lbList=fotos;show(ci)};
 (function(){var x0=null,c=$("d-car");c.addEventListener("touchstart",function(e){x0=e.touches[0].clientX},{passive:true});c.addEventListener("touchend",function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40)carGo(dx<0?1:-1);x0=null})})();
 document.addEventListener("keydown",function(e){if(!document.body.classList.contains("det")||$("lb").classList.contains("on"))return;if(e.key==="ArrowLeft")carGo(-1);if(e.key==="ArrowRight")carGo(1)});
-function show(i){fi=(i+lbList.length)%lbList.length;$("lb-i").src="img/"+lbList[fi][0]+".jpg";$("lb-i").alt=lbList[fi][1];$("lb-c").textContent="";$("lb").classList.add("on")}
+function show(i){fi=(i+lbList.length)%lbList.length;$("lb-i").src=IU(lbList[fi][0]);$("lb-i").alt=lbList[fi][1];$("lb-c").textContent="";$("lb").classList.add("on")}
 $("lb-x").onclick=function(){$("lb").classList.remove("on")};$("lb-p").onclick=function(){show(fi-1)};$("lb-n").onclick=function(){show(fi+1)};
 document.addEventListener("keydown",function(e){if(!$("lb").classList.contains("on"))return;if(e.key==="Escape")$("lb").classList.remove("on");if(e.key==="ArrowLeft")show(fi-1);if(e.key==="ArrowRight")show(fi+1)});
 $("d-form").addEventListener("submit",function(e){e.preventDefault();var n=$("d-n").value.trim(),w=$("d-w").value.trim(),m=$("d-e").value.trim();var t="Olá! "+(n?"Me chamo "+n+". ":"")+(w?"Meu WhatsApp: "+w+". ":"")+(m?"Meu e-mail: "+m+". ":"")+"Tenho interesse no "+DET[curSlug].nome+".";window.open(WA+encodeURIComponent(t),"_blank")});
@@ -1037,6 +1038,7 @@ window.open("https://wa.me/5575991154780?text="+encodeURIComponent(L.join("\n"))
 })();
 </script>
 
+<script src="crm-pagina.js" defer></script>
 <script src="wa-lead.js" defer></script>
 <script src="chat.js" defer></script>
 </body>
