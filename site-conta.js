@@ -51,3 +51,38 @@
     })
     .catch(function () {});
 })();
+
+/* "Início" e a logo levam para o alto sem deixar "#topo" no endereço. */
+(function () {
+  "use strict";
+  function limpar() { if (location.hash === "#topo" && history.replaceState) history.replaceState(history.state, "", location.pathname + location.search); }
+  window.addEventListener("hashchange", function () { setTimeout(limpar, 0); });
+  window.addEventListener("load", function () { setTimeout(limpar, 60); });
+  document.addEventListener("click", function (ev) { if (ev.target.closest && ev.target.closest('a[href$="#topo"]')) setTimeout(limpar, 60); });
+})();
+
+/* Aba que já estava aberta: se algo foi publicado no CRM, o site se atualiza ao voltar para ele ou ao abrir o link de novo. */
+(function () {
+  "use strict";
+  var CRM = window.APART_CRM || "https://crm.apartimoveisimob.com.br";
+  var rotas = ["/public/site/imoveis", "/public/site/config", "/public/vendidos", "/public/catalogo/atlanta-ii", "/public/catalogo/life-residence", "/public/catalogo/acqua-venture-america"];
+  var base = null, ultima = 0, olhando = false;
+  function retrato() {
+    return Promise.all(rotas.map(function (r) {
+      return fetch(CRM + r, { cache: "no-store" }).then(function (x) { if (x.status === 404) return ""; if (!x.ok) throw new Error(); return x.text(); });
+    })).then(function (l) { return l.join("\n"); });
+  }
+  function preenchendo() {
+    return Array.prototype.some.call(document.querySelectorAll("form input:not([type=hidden]), form textarea"), function (c) {
+      return c.type !== "checkbox" && c.type !== "radio" && c.value !== c.defaultValue;
+    });
+  }
+  function conferir() {
+    if (base === null || olhando || document.visibilityState === "hidden" || Date.now() - ultima < 3000 || preenchendo()) return;
+    olhando = true; ultima = Date.now();
+    retrato().then(function (novo) { olhando = false; if (novo !== base) location.reload(); }).catch(function () { olhando = false; });
+  }
+  retrato().then(function (r) { base = r; }).catch(function () {});
+  ["focus", "popstate", "hashchange", "pageshow"].forEach(function (e) { window.addEventListener(e, conferir); });
+  document.addEventListener("visibilitychange", conferir);
+})();

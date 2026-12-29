@@ -45,9 +45,10 @@
     if (!d || !d.linhasCrm || !box) return;
     var preco = box.querySelector(".val"), html = "", grupo = "";
     d.linhasCrm.forEach(function (l) {
-      var tipo = ICONES[l[0]] ? "med" : "chk";
-      if (tipo !== grupo) { html += (grupo ? "</ul>" : "") + '<ul class="' + tipo + '">'; grupo = tipo; }
-      html += "<li>" + (tipo === "med" ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ICONES[l[0]] + "</svg>" : "") + esc(l[1]) + "</li>";
+      /* mesmo espaçamento das páginas originais: itens juntos, medidas juntas, unidades sozinha, bairro sozinho */
+      var tipo = !ICONES[l[0]] ? "chk" : l[0] === "ruler" ? "med" : "med und";
+      if (tipo !== grupo || tipo === "med und") { html += (grupo ? "</ul>" : "") + '<ul class="' + tipo + '">'; grupo = tipo; }
+      html += "<li>" + (tipo !== "chk" ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ICONES[l[0]] + "</svg>" : "") + esc(l[1]) + "</li>";
     });
     box.innerHTML = html + (grupo ? "</ul>" : "");
     if (preco) box.appendChild(preco);
