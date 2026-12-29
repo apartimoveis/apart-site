@@ -27,6 +27,7 @@
     if (/^https:\/\//.test(txt(c.mapaUrl))) d.mapaUrl = txt(c.mapaUrl);
     if (lista(c.local_t).length) d.local = { img: d.local.img, t: lista(c.local_t) };
     if (foto(c.capa)) d.capa = foto(c.capa);
+    d.semArte = Number(c.arte) < 0; /* foto do lazer é opcional */
     if (foto(c.arte)) { d.lzimg = foto(c.arte); d.lzalt = "Lazer do " + d.nome; }
     if (!d.fotosSite) d.fotosSite = d.fotos.slice();
     d.fotos = d.fotosSite.concat(lista(c.galeria).filter(foto).map(function (id) { return [foto(id), d.nome]; }));
@@ -48,7 +49,7 @@
   }
 
   /* Quadradinhos: sempre na mesma ordem. Três em cima; os que passarem descem da direita para a esquerda. */
-  var ORDEM = ["Subsídio de", "Escritura gratuita", "Entrada parcelada no boleto", "Lazer", "Localização", "Use seu FGTS", "Minha Casa Minha Vida", "ITBI e registro grátis", "Pronto para morar", "Lançamento"];
+  var ORDEM = ["Subsídio de", "Escritura gratuita", "Entrada parcelada no boleto", "Entrada parcelada", "Lazer", "Localização", "Use seu FGTS", "Minha Casa Minha Vida", "ITBI e registro grátis", "Pronto para morar", "Lançamento"];
   function posto(x) { var i = ORDEM.indexOf(x[1]); return i < 0 ? ORDEM.length : i; }
   function ordenar() { Object.keys(DET).forEach(function (k) { if (DET[k].selos) DET[k].selos.sort(function (a, b) { return posto(a) - posto(b); }); }); }
   var estilo = document.createElement("style");
@@ -58,6 +59,8 @@
   function arrumar(slug) {
     var d = DET[slug], box = document.getElementById("d-selos");
     if (d && box) box.classList.toggle("s3", (d.selos || []).length >= 3);
+    var arte = document.getElementById("d-lzimg");
+    if (d && arte) arte.style.display = d.semArte ? "none" : "";
     lateral(slug);
   }
   ordenar();
