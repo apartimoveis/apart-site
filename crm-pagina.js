@@ -67,6 +67,25 @@
       el[i].innerHTML = l.map(function (t) { return "<b>" + esc(t) + "</b>"; }).join("");
     });
   }
+  /* detalhes técnicos sempre na altura da foto: com muitas linhas, aperta o espaçamento */
+  var R = "body.det #d-tec.ap";
+  estilo.textContent += [[1, 6, 14, 30], [2, 4, 13, 26], [3, 1, 12, 22]].map(function (n) {
+    var c = R + n[0];
+    return c + " li," + c + " .chk li," + c + " .med li{padding-top:" + n[1] + "px!important;padding-bottom:" + n[1] + "px!important;font-size:" + n[2] + "px!important}" +
+      c + " .med{margin-top:4px!important;padding-top:2px!important}" + c + " .val{margin-top:auto!important;padding:8px 14px!important}" + c + " .val b{font-size:" + n[3] + "px!important}";
+  }).join("");
+  function caber() {
+    var t = document.getElementById("d-tec"), c = document.getElementById("d-car");
+    if (!t || !c) return;
+    t.classList.remove("ap1", "ap2", "ap3");
+    var a = c.getBoundingClientRect(), b = t.getBoundingClientRect();
+    if (!a.height || b.left < a.right) return; /* no celular um fica embaixo do outro */
+    for (var n = 1; n <= 3 && t.getBoundingClientRect().height > c.getBoundingClientRect().height + 1; n++) {
+      t.classList.remove("ap1", "ap2", "ap3"); t.classList.add("ap" + n);
+    }
+  }
+  window.addEventListener("resize", caber);
+  window.addEventListener("load", caber);
   function arrumar(slug) {
     var d = DET[slug], box = document.getElementById("d-selos");
     if (d && box) box.classList.toggle("s3", (d.selos || []).length >= 3);
@@ -74,6 +93,7 @@
     if (d && arte) arte.style.display = d.semArte ? "none" : "";
     if (d) frases(d);
     lateral(slug);
+    caber();
   }
   /* ícones dos quadradinhos novos */
   Object.assign(window.ICO, {
