@@ -86,7 +86,7 @@
     try { t = new URL(href).searchParams.get("text") || ""; } catch (e) {}
     if (!t) t = "Olá! Vim pelo site da Apart Imóveis." + (slug && NOMES[slug] ? " Tenho interesse no " + rot(slug) + "." : "");
     if (nome) t += " Meu nome é " + nome + ".";
-    return "https://wa.me/" + NUM + "?text=" + encodeURIComponent(t);
+    return "https://wa.me/" + (window.APART_NUM || NUM) + "?text=" + encodeURIComponent(t);
   }
 
   var css = "" +
@@ -178,7 +178,7 @@
 
   document.addEventListener("click", function (ev) {
     if (ev.defaultPrevented || ev.button || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) return;
-    var a = ev.target.closest ? ev.target.closest('a[href*="wa.me/' + NUM + '"], a[href^="tel:"]') : null;
+    var a = ev.target.closest ? ev.target.closest('a[href*="wa.me/55"], a[href^="tel:"]') : null;
     if (!a) return;
     if (/^tel:/i.test(a.getAttribute("href") || "") && !desktop()) return;   /* no celular o número continua ligando */
     ev.preventDefault(); ev.stopPropagation();
