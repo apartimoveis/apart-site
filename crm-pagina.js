@@ -47,8 +47,24 @@
     document.getElementById("d-tecw").style.display = "";
   }
 
+  /* Quadradinhos: sempre na mesma ordem. Três em cima; os que passarem descem da direita para a esquerda. */
+  var ORDEM = ["Subsídio de", "Escritura gratuita", "Entrada parcelada no boleto", "Lazer", "Localização", "Use seu FGTS", "Minha Casa Minha Vida", "ITBI e registro grátis", "Pronto para morar", "Lançamento"];
+  function posto(x) { var i = ORDEM.indexOf(x[1]); return i < 0 ? ORDEM.length : i; }
+  function ordenar() { Object.keys(DET).forEach(function (k) { if (DET[k].selos) DET[k].selos.sort(function (a, b) { return posto(a) - posto(b); }); }); }
+  var estilo = document.createElement("style");
+  estilo.textContent = "@media(min-width:561px){body.det .dhero .selos.s3 .selo:nth-child(4){grid-column:3;grid-row:2}body.det .dhero .selos.s3 .selo:nth-child(5){grid-column:2;grid-row:2}body.det .dhero .selos.s3 .selo:nth-child(6){grid-column:1;grid-row:2}}" +
+    "@media(max-width:560px){body.det .dhero .selos .selo:last-child:nth-child(odd){grid-column:2}}";
+  document.head.appendChild(estilo);
+  function arrumar(slug) {
+    var d = DET[slug], box = document.getElementById("d-selos");
+    if (d && box) box.classList.toggle("s3", (d.selos || []).length >= 3);
+    lateral(slug);
+  }
+  ordenar();
   var abrir = window.openDet;
-  window.openDet = function (slug) { var ok = abrir(slug); if (ok) lateral(slug); return ok; };
+  window.openDet = function (slug) { var ok = abrir(slug); if (ok) arrumar(slug); return ok; };
+  function redesenhar(slug) { if (location.hash === "#imovel-" + slug) { var y = window.scrollY; window.openDet(slug); window.scrollTo(0, y); } }
+  redesenhar(location.hash.replace("#imovel-", ""));
 
   Object.keys(TIPOS).forEach(function (slug) {
     fetch(CRM + "/public/catalogo/" + slug, { cache: "no-store" })
@@ -56,8 +72,9 @@
       .then(function (j) {
         if (!j || !j.conteudo) return;
         aplicar(slug, j.conteudo);
+        ordenar();
         if (typeof render === "function") render();
-        if (location.hash === "#imovel-" + slug) { var y = window.scrollY; window.openDet(slug); window.scrollTo(0, y); }
+        redesenhar(slug);
       })
       .catch(function () {});
   });
