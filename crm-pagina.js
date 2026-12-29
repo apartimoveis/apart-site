@@ -49,18 +49,30 @@
   }
 
   /* Quadradinhos: sempre na mesma ordem. Três em cima; os que passarem descem da direita para a esquerda. */
-  var ORDEM = ["Subsídio de", "Escritura gratuita", "Entrada parcelada no boleto", "Entrada parcelada", "Entrada parcelada em 48x", "Lazer", "Localização", "Use seu FGTS", "Minha Casa Minha Vida", "ITBI e registro grátis", "Pronto para morar", "Lançamento", "Mini market", "Academia", "Lavanderia", "Lavanderia express", "Car wash", "Torres com elevadores", "Estrutura de luxo", "Espaço pet", "Alto padrão", "Entrega agora em", "Financiamento direto com a construtora"];
+  var ORDEM = ["Subsídio de", "Escritura gratuita", "Entrada parcelada no boleto", "Entrada parcelada", "Entrada parcelada em até 48x", "Lazer", "Localização", "Use seu FGTS", "Minha Casa Minha Vida", "ITBI e registro grátis", "Pronto para morar", "Lançamento", "Mini market", "Academia", "Lavanderia", "Lavanderia express", "Car wash", "Torres com elevadores", "Torre com elevador", "Estrutura de luxo", "Espaço pet", "Alto padrão", "Entrega agora", "Parcelamento direto com a construtora"];
   function posto(x) { var i = ORDEM.indexOf(x[1]); return i < 0 ? ORDEM.length : i; }
   function ordenar() { Object.keys(DET).forEach(function (k) { if (DET[k].selos) DET[k].selos.sort(function (a, b) { return posto(a) - posto(b); }); }); }
   var estilo = document.createElement("style");
   estilo.textContent = "@media(min-width:561px){body.det .dhero .selos.s3 .selo:nth-child(4){grid-column:3;grid-row:2}body.det .dhero .selos.s3 .selo:nth-child(5){grid-column:2;grid-row:2}body.det .dhero .selos.s3 .selo:nth-child(6){grid-column:1;grid-row:2}}" +
     "@media(max-width:560px){body.det .dhero .selos .selo:last-child:nth-child(odd){grid-column:2}}";
   document.head.appendChild(estilo);
+  /* mesma quebra de linha e mesma letra em todos; o ícone fica sempre na mesma altura */
+  var QUEBRA = {'Escritura gratuita':['Escritura','gratuita'],'Entrada parcelada no boleto':['Entrada','parcelada','no boleto'],'Entrada parcelada':['Entrada','parcelada'],'Entrada parcelada em até 48x':['Entrada','parcelada','em até 48x'],'Use seu FGTS':['Use seu','FGTS'],'Minha Casa Minha Vida':['Minha Casa','Minha Vida'],'ITBI e registro grátis':['ITBI e','registro grátis'],'Pronto para morar':['Pronto','para morar'],'Mini market':['Mini','market'],'Lavanderia express':['Lavanderia','express'],'Car wash':['Car','wash'],'Torres com elevadores':['Torres com','elevadores'],'Torre com elevador':['Torre com','elevador'],'Estrutura de luxo':['Estrutura','de luxo'],'Espaço pet':['Espaço','pet'],'Alto padrão':['Alto','padrão'],'Parcelamento direto com a construtora':['Parcelamento','direto com a','construtora']};
+  estilo.textContent += "body.det .dhero .selo .stx b,body.det .dhero .selo .stx em{display:block;font-style:normal;font-weight:800!important;font-size:inherit!important;margin:0}";
+  function frases(d) {
+    var el = document.querySelectorAll("#d-selos .stx");
+    (d.selos || []).forEach(function (x, i) {
+      if (!el[i]) return;
+      var l = x[2] ? [x[1], x[2]] : QUEBRA[x[1]] || [x[1]];
+      el[i].innerHTML = l.map(function (t) { return "<b>" + esc(t) + "</b>"; }).join("");
+    });
+  }
   function arrumar(slug) {
     var d = DET[slug], box = document.getElementById("d-selos");
     if (d && box) box.classList.toggle("s3", (d.selos || []).length >= 3);
     var arte = document.getElementById("d-lzimg");
     if (d && arte) arte.style.display = d.semArte ? "none" : "";
+    if (d) frases(d);
     lateral(slug);
   }
   /* ícones dos quadradinhos novos */
