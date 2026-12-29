@@ -100,7 +100,38 @@
     if (d) frases(d);
     lateral(slug);
     caber();
+    pagina(slug);
   }
+  /* Vendido no CRM: tarja no card e na foto; o preço some, o quadro continua do mesmo tamanho. */
+  var VENDIDOS = {};
+  estilo.textContent += ".tarja-vendido{position:absolute;left:0;right:0;top:44%;z-index:3;background:rgba(15,15,18,.82);color:#fff;text-align:center;padding:12px 0 12px .42em;font-weight:700;letter-spacing:.42em;font-size:15px;pointer-events:none}#d-car{position:relative}body.det #d-car .tarja-vendido{font-size:20px;padding-top:16px;padding-bottom:16px}.vendido .price>*,body.det #d-tec .val.vendido em,body.det #d-tec .val.vendido b{visibility:hidden}";
+  function vendido(i) { return !!(i && (VENDIDOS[i.slug] || VENDIDOS["c" + i.cod])); }
+  function tarja(box, sim) {
+    var t = box.querySelector(":scope > .tarja-vendido");
+    if (!sim) { if (t) t.remove(); return; }
+    if (!t) { t = document.createElement("div"); t.className = "tarja-vendido"; t.textContent = "VENDIDO"; box.appendChild(t); }
+  }
+  function cards() {
+    Array.prototype.forEach.call(document.querySelectorAll("#grid article.card"), function (el) {
+      var a = el.querySelector('a[href^="#imovel-"]'), nome = el.querySelector(".fav"), pic = el.querySelector(".pic");
+      var i = IMOVEIS.filter(function (x) { return a ? "#imovel-" + x.slug === a.getAttribute("href") : nome && x.nome === nome.getAttribute("data-n"); })[0];
+      var sim = vendido(i);
+      el.classList.toggle("vendido", sim);
+      if (pic) tarja(pic, sim);
+    });
+  }
+  function pagina(slug) {
+    var d = DET[slug], car = document.getElementById("d-car");
+    if (!d) return;
+    var sim = vendido(IMOVEIS.filter(function (x) { return x.slug === slug; })[0] || { slug: slug });
+    if (car) tarja(car, sim);
+    var v = document.querySelector("#d-tec .val");
+    if (v) v.classList.toggle("vendido", sim);
+    if (sim) Array.prototype.forEach.call(document.querySelectorAll("#d-texto p"), function (p) { if (p.textContent.indexOf("R$") > -1) p.style.display = "none"; });
+  }
+  var grade = document.getElementById("grid");
+  if (grade && window.MutationObserver) new MutationObserver(cards).observe(grade, { childList: true });
+
   /* ícones dos quadradinhos novos */
   Object.assign(window.ICO, {
     cart: '<path d="M3 4h2l2.4 11h10.200L20 7H6.200"/><circle cx="9" cy="19.500" r="1.500"/><circle cx="17" cy="19.500" r="1.500"/>',
@@ -119,6 +150,16 @@
   window.openDet = function (slug) { var ok = abrir(slug); if (ok) arrumar(slug); return ok; };
   function redesenhar(slug) { if (location.hash === "#imovel-" + slug) { var y = window.scrollY; window.openDet(slug); window.scrollTo(0, y); } }
   redesenhar(location.hash.replace("#imovel-", ""));
+
+  fetch(CRM + "/public/vendidos", { cache: "no-store" })
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (j) {
+      if (!j || !j.items) return;
+      j.items.forEach(function (v) { if (v.slug) VENDIDOS[v.slug] = 1; if (/^\d+$/.test(v.codigo || "")) VENDIDOS["c" + Number(v.codigo)] = 1; });
+      cards();
+      redesenhar(location.hash.replace("#imovel-", ""));
+    })
+    .catch(function () {});
 
   Object.keys(TIPOS).forEach(function (slug) {
     fetch(CRM + "/public/catalogo/" + slug, { cache: "no-store" })
