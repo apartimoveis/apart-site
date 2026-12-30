@@ -180,6 +180,8 @@
     .catch(function () {});
 
   /* Imóveis adicionados pelo CRM: entram o card e a página, só o que foi publicado. */
+  /* título e descrição para a busca dos imóveis que têm página própria */
+  var SEO = {"vertex-getulio": ["Apartamento de 2 quartos no Centro, Feira de Santana/BA | Vertex Getúlio", "Apartamento de 2 quartos, com vaga e opção com varanda, no Vertex Getúlio, Centro de Feira de Santana/BA. A partir de 39,13 m², com piscina e academia. Fale com a Apart Imóveis."], "mon-jardin": ["Lotes em condomínio de alto padrão no Papagaio, Feira de Santana/BA | Mon Jardin", "Lotes a partir de 210 m² no Mon Jardin, condomínio fechado de alto padrão próximo à Av. Fraga Maia, Feira de Santana/BA. Financiamento direto com a construtora. Fale com a Apart Imóveis."], "smart-artemia": ["Apartamento de 2 quartos com varanda no SIM, Feira de Santana/BA | Smart Artêmia", "Apartamento de 2 quartos com varanda e vaga no Smart Artêmia, bairro SIM, a cerca de 100 m da Av. Artêmia Pires, Feira de Santana/BA. Piscina, academia e coworking. Fale com a Apart Imóveis."]};
   function novo(it) {
     var c = it.conteudo || {}, slug = it.slug;
     if (!slug || DET[slug] || !lista(c.ordem).map(foto).filter(Boolean).length) return;
@@ -198,6 +200,7 @@
       tipo: /^lote/i.test(selo) ? "Lote" : /^casa/i.test(selo) ? "Casa" : "Apartamento", q: quartos, preco: txt(c.preco), badge: selo, linha: "", cod: cod, semNome: semNome, neg: aluguel ? "ALUGUEL" : "COMPRA" });
     IMOVEIS[IMOVEIS.length - 1].postado = Number(it.postado_em) || 0;
     if (it.vendido) { VENDIDOS[slug] = 1; }
+    if (SEO[slug]) { DET[slug].seoT = SEO[slug][0]; DET[slug].seoD = SEO[slug][1]; }
     var fim = {}; for (var k in c) fim[k] = c[k];
     delete fim.end; delete fim.capa; /* já tratados acima */
     aplicar(slug, fim);
