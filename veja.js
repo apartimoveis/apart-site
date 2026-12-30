@@ -26,7 +26,7 @@
   }
   function cartao(i) {
     var cod = i.cod ? ("00" + i.cod).slice(-3) : "";
-    return '<article class="card"><div class="pic"><span class="badge' + (i.neg === "ALUGUEL" ? " alug" : "") + '" style="z-index:1">' + e(i.badge || i.cat) + "</span>" +
+    return '<article class="card"><div class="pic"><span class="badge b' + (CATS.indexOf(i.cat) % 3 + 1) + (i.neg === "ALUGUEL" ? " alug" : "") + '" style="z-index:1">' + e(i.badge || i.cat) + "</span>" +
       (i.foto ? '<img src="' + e(i.foto) + '" alt="' + e(i.nome) + '" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">' : "") +
       '<div class="pbot">' + (cod ? '<span class="stt2">' + cod + "</span>" : "") + (i.semNome ? "" : '<span class="stt2">' + e(i.tag || i.nome) + "</span>") +
       (i.bairro ? '<span class="stt2">Bairro ' + e(i.bairro) + "</span>" : "") + '</div></div><div class="cb cb1"><a class="btn red" href="#imovel-' + e(i.slug) + '">Ver mais detalhes</a></div></article>';

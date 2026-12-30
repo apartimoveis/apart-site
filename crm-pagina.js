@@ -193,6 +193,7 @@
     var cat = selo === "Alto padrão" ? "Alto padrão" : /via pública|loteamento/i.test(selo) ? (/via/i.test(selo) ? "Via pública" : "Lotes") : "Condomínio";
     IMOVEIS.push({ nome: nome, tag: txt(card.nome) || nome, slug: slug, foto: principal, bairro: bairro, constr: txt(it.construtora), cat: cat, cats: abas(card, cat),
       tipo: /^lote/i.test(selo) ? "Lote" : /^casa/i.test(selo) ? "Casa" : "Apartamento", q: quartos, preco: txt(c.preco), badge: selo, linha: "", cod: cod, semNome: semNome, neg: aluguel ? "ALUGUEL" : "COMPRA" });
+    IMOVEIS[IMOVEIS.length - 1].postado = Number(it.postado_em) || 0;
     if (it.vendido) { VENDIDOS[slug] = 1; }
     var fim = {}; for (var k in c) fim[k] = c[k];
     delete fim.end; delete fim.capa; /* já tratados acima */
@@ -201,7 +202,9 @@
   fetch(CRM + "/public/site/imoveis", { cache: "no-store" })
     .then(function (r) { return r.ok ? r.json() : null; })
     .then(function (j) {
-      if (!j || !j.items || !j.items.length) return;
+      if (!j || !j.items) return;
+      if (typeof VITRINE !== "undefined") VITRINE = lista(j.vitrine);
+      if (!j.items.length && !VITRINE.length) return;
       j.items.forEach(novo);
       /* o card também usa o nome curto, o tipo e o bairro escolhidos no CRM */
       ordenar();
