@@ -13,12 +13,21 @@
   function ls(k, v) { try { if (v === undefined) return sessionStorage.getItem(k); sessionStorage.setItem(k, v); } catch (e) {} return null; }
   function desktop() { return window.innerWidth >= 900 && window.matchMedia && matchMedia("(hover:hover) and (pointer:fine)").matches; }
   /* texto que vai para o CRM: só o nome do empreendimento; imóvel de via pública quando a página avisa (data-tipo="via-publica") */
-  function nomeCrm(slug) {
+  /* nome do imóvel: os três fixos ou o que veio publicado pelo CRM */
+  function nomeDe(slug) {
     if (NOMES[slug]) return NOMES[slug];
+    try { if (slug && typeof DET !== "undefined" && DET[slug]) return DET[slug].nome || ""; } catch (e) {}
+    return "";
+  }
+  /* guarda o último imóvel aberto: quem vai até o Contato e preenche continua ligado a ele */
+  function lembrar() { var m = /^#imovel-([a-z0-9-]+)/.exec(location.hash); if (m) ls("apart_imovel", m[1]); }
+  window.addEventListener("hashchange", lembrar); lembrar();
+  function nomeCrm(slug) {
+    if (nomeDe(slug)) return nomeDe(slug);
     var t = (document.body && document.body.getAttribute("data-tipo")) || "";
     return t === "via-publica" ? "imóvel de via pública" : "";
   }
-  function rot(slug) { return NOMES[slug] ? NOMES[slug] + (CODIGOS[slug] ? " (código " + CODIGOS[slug] + ")" : "") : ""; }
+  function rot(slug) { return nomeDe(slug) ? nomeDe(slug) + (CODIGOS[slug] ? " (código " + CODIGOS[slug] + ")" : "") : ""; }
   function slugAtual(a) {
     var d = a && a.getAttribute && a.getAttribute("data-imovel"); if (d) return d;
     var m = /^#imovel-([a-z0-9-]+)/.exec(location.hash); if (m) return m[1];
@@ -42,9 +51,11 @@
   /* envia o contato ao CRM sem atrasar o WhatsApp */
   function enviar(d) {
     try {
+      var slug = d.imovel || ls("apart_imovel") || "", nome = nomeDe(slug), msg = d.message || "";
+      if (nome && msg.indexOf("Imóvel: ") < 0) msg = /^Fez a simulação/.test(msg) ? msg.slice(0, 420) + "; Imóvel: " + nome + "." : (msg.slice(0, 420) + " Imóvel: " + nome + ".").trim();
       var corpo = JSON.stringify({
-        name: d.name, phone: d.phone, email: d.email || undefined, message: d.message || undefined,
-        source: "site", imovel: d.imovel || undefined, ref: d.ref || ref() || undefined, website: d.website || ""
+        name: d.name, phone: d.phone, email: d.email || undefined, message: msg || undefined,
+        source: "site", imovel: slug || undefined, ref: d.ref || ref() || undefined, website: d.website || ""
       });
       fetch(CRM, { method: "POST", headers: { "content-type": "application/json" }, body: corpo, keepalive: true, mode: "cors" }).catch(function () {});
     } catch (e) {}
@@ -84,7 +95,7 @@
   function urlWA(href, nome, slug) {
     var t = "";
     try { t = new URL(href).searchParams.get("text") || ""; } catch (e) {}
-    if (!t) t = "Olá! Vim pelo site da Apart Imóveis." + (slug && NOMES[slug] ? " Tenho interesse no " + rot(slug) + "." : "");
+    if (!t) t = "Olá! Vim pelo site da Apart Imóveis." + (slug && nomeDe(slug) ? " Tenho interesse no " + rot(slug) + "." : "");
     if (nome) t += " Meu nome é " + nome + ".";
     return "https://wa.me/" + (window.APART_NUM || NUM) + "?text=" + encodeURIComponent(t);
   }
