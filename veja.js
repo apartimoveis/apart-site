@@ -1,4 +1,4 @@
-/* "Veja também": na página de um imóvel, três outros no lugar da faixa de simulação.
+/* "Mais vistos": na página de um imóvel, três outros no lugar da faixa de simulação.
    Primeiro os mais vistos; o que faltar, completa com o mesmo tipo e depois com qualquer outro. Sem o atual e sem vendidos. */
 (function () {
   if (typeof IMOVEIS === "undefined") return;
@@ -6,13 +6,13 @@
   var sim = document.getElementById("simulacao");
   if (!sim) return;
   var css = document.createElement("style");
-  css.textContent = "#veja{display:none;padding-top:48px;padding-bottom:48px}body.det.comveja #veja{display:block}body.det.comveja #simulacao{display:none}" +
-    "#veja h2{margin:0 0 20px;text-transform:uppercase}#veja .vg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}" +
+  css.textContent = "#veja{display:none;margin-top:76px;padding-top:0;padding-bottom:64px;scroll-margin-top:110px}body.det.comveja #veja{display:block}body.det.comveja #simulacao{display:none}" +
+    "#veja h2.eyb{line-height:1.3}#veja .vg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}" +
     "@media (max-width:900px){#veja .vg{grid-template-columns:1fr}}";
   document.head.appendChild(css);
   var sec = document.createElement("section");
   sec.id = "veja";
-  sec.innerHTML = '<div class="wrap"><h2>Veja também</h2><div class="vg"></div></div>';
+  sec.innerHTML = '<div class="wrap"><h2 class="eyb">Mais vistos</h2><div class="vg"></div></div>';
   sim.parentNode.insertBefore(sec, sim);
 
   function e(v) { return String(v == null ? "" : v).replace(/[&<>"']/g, function (c) { return "&#" + c.charCodeAt(0) + ";"; }); }
