@@ -191,7 +191,7 @@
     var aluguel = selo === "Aluguel", semNome = card.nome === "";
     if (aluguel) DET[slug].aluguel = true;
     var cat = selo === "Alto padrão" ? "Alto padrão" : /via pública|loteamento/i.test(selo) ? (/via/i.test(selo) ? "Via pública" : "Lotes") : "Condomínio";
-    IMOVEIS.push({ nome: nome, tag: txt(card.nome) || nome, slug: slug, foto: principal, bairro: bairro, constr: txt(it.construtora), cat: cat, cats: abas(card, cat),
+    IMOVEIS.push({ nome: nome, tag: nome, slug: slug, foto: principal, bairro: bairro, constr: txt(it.construtora), cat: cat, cats: abas(card, cat),
       tipo: /^lote/i.test(selo) ? "Lote" : /^casa/i.test(selo) ? "Casa" : "Apartamento", q: quartos, preco: txt(c.preco), badge: selo, linha: "", cod: cod, semNome: semNome, neg: aluguel ? "ALUGUEL" : "COMPRA" });
     IMOVEIS[IMOVEIS.length - 1].postado = Number(it.postado_em) || 0;
     if (it.vendido) { VENDIDOS[slug] = 1; }
