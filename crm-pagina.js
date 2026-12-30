@@ -20,7 +20,7 @@
     var d = DET[slug]; if (!d || !c) return;
     if (Array.isArray(c.selos)) d.selos = c.selos.filter(function (x) { return x && x[1]; }).slice(0, 6);
     if (Array.isArray(c.linhas)) d.linhasCrm = c.linhas.filter(function (x) { return x && txt(x[1]); });
-    if (lista(c.lazer).length) { d.lazer = lista(c.lazer); d.lzCols = false; }
+    if (lista(c.lazer).length) { d.lazer = lista(c.lazer); d.lzCols = false; d.lzEsq = typeof c.lazerCol === "number" ? c.lazerCol : null; }
     if (txt(c.preco)) {
       d.valor = [d.aluguel ? "Valor do aluguel" : "A partir de", txt(c.preco)];
       IMOVEIS.forEach(function (i) { if (i.slug === slug) i.preco = txt(c.preco); });
@@ -43,6 +43,15 @@
   }
 
   /* lateral: desenha as linhas na ordem em que foram escritas no CRM, mantendo o quadro do preço */
+  /* lazer nas duas colunas escolhidas no CRM (no celular, uma embaixo da outra) */
+  function colunas(slug) {
+    var d = DET[slug], ul = document.getElementById("d-lazer");
+    if (!ul) return;
+    var n = d && typeof d.lzEsq === "number" ? d.lzEsq : null;
+    ul.classList.toggle("lzduas", n !== null);
+    if (n === null) return;
+    Array.prototype.forEach.call(ul.children, function (li, i) { li.style.gridColumn = i < n ? "1" : "2"; li.style.gridRow = String(i < n ? i + 1 : i - n + 1); });
+  }
   function lateral(slug) {
     var d = DET[slug], box = document.getElementById("d-tec");
     if (!d || !d.linhasCrm || !box) return;
@@ -103,6 +112,7 @@
     if (d && arte) arte.style.display = d.semArte ? "none" : "";
     if (d) frases(d);
     lateral(slug);
+    colunas(slug);
     caber();
     pagina(slug);
   }
@@ -171,7 +181,7 @@
     var c = it.conteudo || {}, slug = it.slug;
     if (!slug || DET[slug] || !lista(c.ordem).map(foto).filter(Boolean).length) return;
     var card = c.card || {}, selo = txt(card.selo) || "Apartamento em condomínio", nome = txt(it.nome) || txt(c.titulo);
-    var bairro = txt(card.bairro) || txt(it.bairro), capa = foto(c.ordem.filter(foto)[0]), end = lista(c.end), rua = Array.isArray(c.end) ? c.end : [];
+    var bairro = txt(card.bairro) || txt(it.bairro), principal = foto(c.ordem.filter(foto)[0]), capa = foto(c.capa) || principal, end = lista(c.end), rua = Array.isArray(c.end) ? c.end : [];
     var quartos = 0; lista(c.linhas).forEach(function (l) { var m = /^(\d+) quartos?/i.exec(l[1] || ""); if (m) quartos = +m[1]; });
     DET[slug] = { nome: nome, bairro: bairro, constr: txt(it.construtora), capa: capa, fatos: [], fotos: [], opcoes: [{ it: [] }], texto: [""], lazer: [], selos: [], local: { img: "", t: [] },
       end: [txt(rua[0]) || nome, txt(rua[1]).indexOf(" - ") > 0 ? rua[1] : (txt(rua[1]) || bairro || "Centro") + " - Bahia", txt(rua[2]) || "Feira de Santana/BA"],
@@ -181,7 +191,7 @@
     var aluguel = selo === "Aluguel", semNome = card.nome === "";
     if (aluguel) DET[slug].aluguel = true;
     var cat = selo === "Alto padrão" ? "Alto padrão" : /via pública|loteamento/i.test(selo) ? (/via/i.test(selo) ? "Via pública" : "Lotes") : "Condomínio";
-    IMOVEIS.push({ nome: nome, tag: txt(card.nome) || nome, slug: slug, foto: capa, bairro: bairro, constr: txt(it.construtora), cat: cat, cats: abas(card, cat),
+    IMOVEIS.push({ nome: nome, tag: txt(card.nome) || nome, slug: slug, foto: principal, bairro: bairro, constr: txt(it.construtora), cat: cat, cats: abas(card, cat),
       tipo: /^lote/i.test(selo) ? "Lote" : /^casa/i.test(selo) ? "Casa" : "Apartamento", q: quartos, preco: txt(c.preco), badge: selo, linha: "", cod: cod, semNome: semNome, neg: aluguel ? "ALUGUEL" : "COMPRA" });
     if (it.vendido) { VENDIDOS[slug] = 1; }
     var fim = {}; for (var k in c) fim[k] = c[k];

@@ -377,7 +377,7 @@ body.ps .pg,body.pc .pg{min-height:0!important;padding-bottom:300px!important}
 .cb .spec{flex-wrap:wrap}
 .cb .price{margin-top:auto!important}.cb .spec{gap:4px 16px!important}
 .cb .spec{gap:2px 16px!important}.cb .spec .bd{gap:0}
-.card .badge{border-radius:8px!important}
+.card .badge{border-radius:8px!important}.card .badge.alto{top:50px;background:#1d1a1b;color:#f3d58a}@media(min-width:901px){#s-sobre.only .lz.lzduas{display:grid!important;grid-template-rows:none!important;grid-auto-flow:row!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;align-content:start}}.card .badge.alug{background:#1F5FBF;color:#fff}body.det.alug #simulacao{display:none}
 .cb .spec .ln{font-size:14.5px;white-space:normal;letter-spacing:0}
 @media(min-width:1200px){.head{flex-wrap:nowrap}.head .tabs{flex-wrap:nowrap;flex:none}}
 .head h2{font-size:clamp(30px,4.6vw,50px)!important}
@@ -845,15 +845,15 @@ var IC_AREA='<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 
 var showAll=false;
 function render(){
   var nm=($("f-nome").value||"").trim().toLowerCase(),b=$("f-bairro").value,c=$("f-constr").value,q=+$("f-quartos").value,tp=$("f-tipo").value,ng=$("f-neg").value,cod=($("f-cod").value||"").trim();
-  var all=IMOVEIS.filter(function(i){return (!nm||i.nome.toLowerCase().indexOf(nm)>-1)&&(cat==="todos"||(cat==="fav"?isFav(i.nome):i.cat===cat))&&(tp==="todos"||i.tipo===tp)&&(ng==="todos"||(i.neg||"COMPRA")===ng)&&(!cod||i.cod===parseInt(cod,10))&&(b==="todos"||i.bairro===b)&&(c==="todos"||i.constr===c)&&i.q>=q});
+  var all=IMOVEIS.filter(function(i){return (!nm||i.nome.toLowerCase().indexOf(nm)>-1)&&(cat==="todos"||(cat==="fav"?isFav(i.nome):(i.cats||[i.cat]).indexOf(cat)>-1))&&(tp==="todos"||i.tipo===tp)&&(ng==="todos"||(i.neg||"COMPRA")===ng)&&(!cod||i.cod===parseInt(cod,10))&&(b==="todos"||i.bairro===b)&&(c==="todos"||i.constr===c)&&i.q>=q});
   var filt=!!(nm||cod||b!=="todos"||c!=="todos"||q>0||tp!=="todos"||ng!=="todos"||cat!=="todos"),LIM=9,l=(filt||showAll)?all:all.slice(0,LIM);
   var mb=$("vermais");mb.hidden=filt||all.length<=LIM;mb.textContent=showAll?"VER MENOS":"VER MAIS IMÓVEIS";
   $("grid").innerHTML=l.length?l.map(function(i){
     var msg=encodeURIComponent("Olá! Tenho interesse no "+i.nome+".");
     var spec=i.linha?('<span class="ln">'+esc(i.linha)+'</span>'+(i.linha2?'<span class="ln">'+esc(i.linha2)+'</span>':'')):(i.tipo?'<span class="tp">'+esc(i.tipo)+"</span>":"")+[i.q?i.q+"/4":""].filter(Boolean).map(function(s){return '<span class="bd">'+esc(s)+"</span>"}).join("");
-    var pic=i.foto?'<img src="'+i.foto+'" alt="'+esc(i.nome+(i.tipo?", "+i.tipo.toLowerCase():"")+" à venda em Feira de Santana")+'" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">':'<svg viewBox="0 0 556 600" aria-hidden="true"><use href="#icon"/></svg><small>Foto do imóvel</small>';
+    var pic=i.foto?'<img src="'+i.foto+'" alt="'+esc(i.nome+(i.tipo?", "+i.tipo.toLowerCase():"")+(i.neg==="ALUGUEL"?" para alugar":" à venda")+" em Feira de Santana")+'" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">':'<svg viewBox="0 0 556 600" aria-hidden="true"><use href="#icon"/></svg><small>Foto do imóvel</small>';
     var more=i.slug?'<a class="btn red" href="#imovel-'+i.slug+'">Ver detalhes e fotos</a>':'';
-    return '<article class="card"><div class="pic"><button type="button" class="fav'+(isFav(i.nome)?' on':'')+'" data-n="'+esc(i.nome)+'" aria-pressed="'+isFav(i.nome)+'" aria-label="Salvar '+esc(i.nome)+' nos favoritos">'+HEART+'</button><span class="badge b'+(CATS.indexOf(i.cat)%3+1)+'" style="z-index:1">'+esc(i.badge||i.cat)+'</span>'+pic+(i.slug?'<div class="pbot"><span class="stt2">'+pad(i.cod)+'</span><span class="stt2">'+esc(i.tag||i.nome)+'</span>'+(i.bairro?'<span class="stt2">Bairro '+esc(i.bairro)+'</span>':'')+'</div></div><div class="cb cb1"><a class="btn red" href="#imovel-'+i.slug+'">Ver mais detalhes</a></div></article>':'<span class="stt">CÓD. '+pad(i.cod)+'</span>'+'</div><div class="cb"><h3'+(i.nome.length>20?' class="long"':'')+'>'+esc(i.nome)+'</h3>'+(i.bairro&&!i.linha?'<div class="meta">Bairro '+esc(i.bairro)+'</div>':'')+'<div class="spec">'+(i.linha?'':'<span>'+(i.neg==="ALUGUEL"?"ALUGUEL":"VENDA")+'</span>')+spec+'</div>'+''+'<div class="price">'+(/^R\$/.test(i.preco)?"<small>A partir de</small>":"")+"<b>"+esc(i.preco).replace(/^R\$\s*/,'<span class="rs">R$</span>')+'</b></div>'+more+'<a class="btn '+(more?'line':'red')+'" href="https://wa.me/5575991154780?text='+msg+'" target="_blank" rel="noopener">Falar com um corretor</a></div></article>');
+    return '<article class="card"><div class="pic"><button type="button" class="fav'+(isFav(i.nome)?' on':'')+'" data-n="'+esc(i.nome)+'" aria-pressed="'+isFav(i.nome)+'" aria-label="Salvar '+esc(i.nome)+' nos favoritos">'+HEART+'</button><span class="badge b'+(CATS.indexOf(i.cat)%3+1)+(i.neg==="ALUGUEL"?" alug":"")+'" style="z-index:1">'+esc(i.badge||i.cat)+'</span>'+((i.cats||[]).indexOf("Alto padrão")>-1&&i.badge!=="Alto padrão"?'<span class="badge alto" style="z-index:1">Alto padrão</span>':'')+pic+(i.slug?'<div class="pbot"><span class="stt2">'+pad(i.cod)+'</span>'+(i.semNome?'':'<span class="stt2">'+esc(i.tag||i.nome)+'</span>')+(i.bairro?'<span class="stt2">Bairro '+esc(i.bairro)+'</span>':'')+'</div></div><div class="cb cb1"><a class="btn red" href="#imovel-'+i.slug+'">Ver mais detalhes</a></div></article>':'<span class="stt">CÓD. '+pad(i.cod)+'</span>'+'</div><div class="cb"><h3'+(i.nome.length>20?' class="long"':'')+'>'+esc(i.nome)+'</h3>'+(i.bairro&&!i.linha?'<div class="meta">Bairro '+esc(i.bairro)+'</div>':'')+'<div class="spec">'+(i.linha?'':'<span>'+(i.neg==="ALUGUEL"?"ALUGUEL":"VENDA")+'</span>')+spec+'</div>'+''+'<div class="price">'+(/^R\$/.test(i.preco)?"<small>A partir de</small>":"")+"<b>"+esc(i.preco).replace(/^R\$\s*/,'<span class="rs">R$</span>')+'</b></div>'+more+'<a class="btn '+(more?'line':'red')+'" href="https://wa.me/5575991154780?text='+msg+'" target="_blank" rel="noopener">Falar com um corretor</a></div></article>');
   }).join(""):'<div class="empty">'+(cat==="fav"?"Você ainda não salvou nenhum imóvel. Toque no coração de um imóvel para guardá-lo aqui.":"Nenhum imóvel com esses filtros. Fale com a gente no WhatsApp e procuramos para você.")+'</div>';
   var tabs=[["todos","Todos"]].concat(CATS.filter(function(x){return x!=="Lotes"}).map(function(x){return [x,x]})).concat([["fav","Favoritos"+(FAV.length?" ("+FAV.length+")":"")]]);
   $("tabs").innerHTML=tabs.map(function(t){return '<button class="tab'+(t[0]==="fav"?" ftab":"")+'" type="button" data-f="'+t[0]+'" aria-pressed="'+(cat===t[0])+'">'+(t[0]==="fav"?HEART:"")+t[1]+'</button>'}).join("");
@@ -933,7 +933,7 @@ var ICO={pin:'<path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circ
 var ci=0,fi=0,fotos=[],plList=[],lbList=[],curSlug="";
 function openDet(slug){
   var d=DET[slug];if(!d)return false;curSlug=slug;
-  document.body.classList.add("det");
+  document.body.classList.add("det");document.body.classList.toggle("alug",!!d.aluguel);
   $("d-hero").style.backgroundImage="url('"+d.capa+"')";
   $("d-nome").textContent=d.nome;$("d-loc").textContent="";$("d-by").textContent=d.constr?d.constr.toUpperCase():"";
   var SI={coin:'<circle cx="12" cy="12" r="9"/><path d="M14.5 9.2c-.5-.8-1.4-1.2-2.5-1.2-1.4 0-2.4.7-2.4 1.8 0 2.5 5 1.2 5 3.7 0 1.1-1.1 1.9-2.6 1.9-1.1 0-2.100-.4-2.700-1.200M12 6.500V8M12 16v1.500"/>',doc:'<path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 14l2 2 4-4"/>',bar:'<path d="M4 6v12M7 6v12M10 6v12M14 6v12M17 6v12M20 6v12" stroke-width="1.800"/>',home:'<path d="M3 11l9-7 9 7M5 10v10h14V10M10 20v-6h4v6"/>',pin:ICO.pin,wave:'<path d="M3 15c2 0 2-2 4.500-2s2.500 2 4.500 2 2.500-2 4.500-2 2.500 2 4.500 2M3 20c2 0 2-2 4.500-2s2.500 2 4.500 2 2.500-2 4.500-2 2.500 2 4.500 2M8 12V5a2 2 0 0 1 4 0M12 12V5"/>'};
@@ -945,7 +945,7 @@ function openDet(slug){
   $("d-sobre-t").textContent="Sobre o empreendimento";$("d-tecw").style.display=d.opcoes?"":"none";$("d-tec").innerHTML=d.opcoes?'<ul class="chk">'+d.opcoes[0].it.map(function(r){return r[1]}).concat(d.checks||[]).map(function(c){return "<li>"+esc(c)+"</li>"}).join("")+"</ul>"+(d.med?'<ul class="med">'+d.med.map(function(c){return '<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+ICO.ruler+"</svg>"+esc(c)+"</li>"}).join("")+"</ul>":"")+(d.und?'<ul class="med und"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+ICO.bld+"</svg>"+esc(d.und)+"</li></ul>":"")+(d.und&&d.bairro?'<ul class="med und"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+ICO.pin+"</svg>Bairro: "+esc(d.bairro)+"</li></ul>":"")+(d.valor?'<div class="val"><span>Valor</span><em>'+esc(d.valor[0])+'</em><b>'+esc(d.valor[1])+"</b></div>":""):"";$("d-texto").parentNode.style.display=d.opcoes?"none":"";$("s-sobre").classList.toggle("only",!!d.opcoes);$("d-texto").innerHTML=d.texto.map(function(t){return "<p>"+esc(t)+"</p>"}).join("");
   var vv=document.querySelector("#d-tec .val");if(vv)vv.style.marginTop=d.valGap?"34px":"";
   $("d-lazer").innerHTML=d.lazer.map(function(t){return "<li>"+esc(t)+"</li>"}).join("");$("d-lazer").classList.toggle("lzcol",!!d.lzCols);if(d.lzCols){var lzn=$("d-lazer").children[d.lzSplit||Math.ceil(d.lazer.length/2)];if(lzn)lzn.className="lzb"}
-  fotos=d.fotos.concat([[d.mapa.img,"Implantação do condomínio"]]).concat((d.plantas||[]).map(function(x){return [x.img,"Planta: "+x.t]}));lbList=fotos;
+  fotos=d.fotos.concat(d.mapa?[[d.mapa.img,"Implantação do condomínio"]]:[]).concat((d.plantas||[]).map(function(x){return [x.img,"Planta: "+x.t]}));lbList=fotos;
   if(d.primeira){var ix=-1;fotos.forEach(function(f,i){if(f[0]===d.primeira)ix=i});if(ix>0){var f0=fotos.splice(ix,1)[0];fotos.unshift(f0)}}
   ci=0;showCar();
   
@@ -982,12 +982,18 @@ function show(i){fi=(i+lbList.length)%lbList.length;$("lb-i").src=IU(lbList[fi][
 $("lb-x").onclick=function(){$("lb").classList.remove("on")};$("lb-p").onclick=function(){show(fi-1)};$("lb-n").onclick=function(){show(fi+1)};
 document.addEventListener("keydown",function(e){if(!$("lb").classList.contains("on"))return;if(e.key==="Escape")$("lb").classList.remove("on");if(e.key==="ArrowLeft")show(fi-1);if(e.key==="ArrowRight")show(fi+1)});
 $("d-form").addEventListener("submit",function(e){e.preventDefault();var n=$("d-n").value.trim(),w=$("d-w").value.trim(),m=$("d-e").value.trim();var t="Olá! "+(n?"Me chamo "+n+". ":"")+(w?"Meu WhatsApp: "+w+". ":"")+(m?"Meu e-mail: "+m+". ":"")+"Tenho interesse no "+DET[curSlug].nome+".";window.open(WA+encodeURIComponent(t),"_blank")});
-(function(){var b=document.getElementById("ban"),s=[].slice.call(b.querySelectorAll(".sl")),d=b.querySelector(".dots"),n=0,t;
-s.forEach(function(_,i){var x=document.createElement("button");x.type="button";x.setAttribute("aria-label","Banner "+(i+1));x.onclick=function(){go(i,1)};d.appendChild(x)});
+(function(){var b=document.getElementById("ban"),s,d=b.querySelector(".dots"),n=0,t;
+function monta(){clearInterval(t);s=[].slice.call(b.querySelectorAll(".sl"));d.textContent="";s.forEach(function(_,i){var x=document.createElement("button");x.type="button";x.setAttribute("aria-label","Banner "+(i+1));x.onclick=function(){go(i,1)};d.appendChild(x)});n=0;go(0);var um=s.length<2;b.querySelector(".pv").hidden=b.querySelector(".nx").hidden=d.hidden=um;if(!um)start()}
 function go(i,man){n=(i+s.length)%s.length;s.forEach(function(e,k){e.classList.toggle("on",k===n)});[].forEach.call(d.children,function(e,k){e.classList.toggle("on",k===n)});if(man)start()}
 function start(){clearInterval(t);if(!window.matchMedia("(prefers-reduced-motion: reduce)").matches)t=setInterval(function(){go(n+1)},5500)}
 b.querySelector(".pv").onclick=function(){go(n-1,1)};b.querySelector(".nx").onclick=function(){go(n+1,1)};
-b.addEventListener("mouseenter",function(){clearInterval(t)});b.addEventListener("mouseleave",start);go(0);if(s.length<2){b.querySelector(".pv").hidden=b.querySelector(".nx").hidden=d.hidden=true}else start()})();
+b.addEventListener("mouseenter",function(){clearInterval(t)});b.addEventListener("mouseleave",function(){if(s.length>1)start()});monta();
+/* imagens escolhidas no CRM (Site > Página inicial) */
+window.apartBanner=function(lista,crm){if(!lista||!lista.length)return;var css="",pv=b.querySelector(".pv");[].slice.call(b.querySelectorAll(".sl")).forEach(function(e){e.remove()});
+lista.forEach(function(x,i){var link=x.link||"",e=document.createElement(link?"a":"div");e.className="sl"+(x.foto?" crm"+i:" "+x.k);if(link){e.href=link;if(/^https:/.test(link)){e.target="_blank";e.rel="noopener"}}else e.setAttribute("role","img");e.setAttribute("aria-label",x.nome||"Destaque");b.insertBefore(e,pv);
+var u=function(id){return"url('"+crm+"/public/site/banner/"+Number(id)+"')"};if(x.foto)css+=".ban .crm"+i+"{background-image:"+u(x.foto)+"}";if(x.cel)css+="@media(max-width:760px){.ban ."+(x.foto?"crm"+i:x.k)+"{background-image:"+u(x.cel)+"}}"});
+var st=document.getElementById("ban-crm")||document.head.appendChild(document.createElement("style"));st.id="ban-crm";st.textContent=css;monta()};
+if(window.APART_BAN)window.apartBanner(window.APART_BAN[0],window.APART_BAN[1])})();
 (function(){var L=document.getElementById("hl");if(!L)return;
 var f=new Intl.DateTimeFormat("en-US",{timeZone:"America/Bahia",weekday:"short",hour:"2-digit",minute:"2-digit",hour12:false}).formatToParts(new Date()),g={};f.forEach(function(p){g[p.type]=p.value});
 var d=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].indexOf(g.weekday),m=(+g.hour%24)*60+(+g.minute);
@@ -1038,7 +1044,7 @@ window.open("https://wa.me/"+(window.APART_NUM||"5575991154780")+"?text="+encode
 })();
 </script>
 
-<script src="crm-pagina.js?v=6" defer></script><script src="veja.js?v=1" defer></script>
+<script src="crm-pagina.js?v=7" defer></script><script src="veja.js?v=1" defer></script>
 <script src="wa-lead.js?v=2" defer></script>
 <script src="chat.js" defer></script>
 <script src="site-conta.js?v=3" defer></script>
