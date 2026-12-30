@@ -25,7 +25,7 @@ def dados(item):
     card = c.get("card") or {}
     slug = item["slug"]
     codigo = txt(str(item.get("codigo") or ""))
-    nome = txt(item.get("nome")) or txt(c.get("titulo"))
+    nome = txt(card.get("nome")) or txt(item.get("nome")) or txt(c.get("titulo"))
     if card.get("nome") == "":  # o site esconde o nome deste imóvel
         nome = "Cód. " + codigo
     selo = txt(card.get("selo")) or "Apartamento em condomínio"

@@ -183,7 +183,7 @@
   function novo(it) {
     var c = it.conteudo || {}, slug = it.slug;
     if (!slug || DET[slug] || !lista(c.ordem).map(foto).filter(Boolean).length) return;
-    var card = c.card || {}, selo = txt(card.selo) || "Apartamento em condomínio", nome = txt(it.nome) || txt(c.titulo);
+    var card = c.card || {}, selo = txt(card.selo) || "Apartamento em condomínio", nome = txt(card.nome) || txt(it.nome) || txt(c.titulo);
     var bairro = txt(card.bairro) || txt(it.bairro), principal = foto(c.ordem.filter(foto)[0]), capa = foto(c.capa) || principal, end = lista(c.end), rua = Array.isArray(c.end) ? c.end : [];
     var quartos = 0; lista(c.linhas).forEach(function (l) { var m = /^(\d+) quartos?/i.exec(l[1] || ""); if (m) quartos = +m[1]; });
     DET[slug] = { nome: nome, bairro: bairro, constr: txt(it.construtora), capa: capa, fatos: [], fotos: [], opcoes: [{ it: [] }], texto: [""], lazer: [], selos: [], local: { img: "", t: [] },
