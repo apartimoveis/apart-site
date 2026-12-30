@@ -74,6 +74,7 @@
   var estilo = document.createElement("style");
   estilo.textContent = "@media(min-width:561px){body.det .dhero .selos.s3 .selo:nth-child(4){grid-column:3;grid-row:2}body.det .dhero .selos.s3 .selo:nth-child(5){grid-column:2;grid-row:2}body.det .dhero .selos.s3 .selo:nth-child(6){grid-column:1;grid-row:2}}" +
     "@media(max-width:560px){body.det .dhero .selos .selo:last-child:nth-child(odd){grid-column:2}}";
+  estilo.textContent += "@media(max-width:900px){#s-sobre.only .lzimg.lzcel{aspect-ratio:4/3;width:100%}}";
   document.head.appendChild(estilo);
   /* mesma quebra de linha e mesma letra em todos; o ícone fica sempre na mesma altura */
   var QUEBRA = {'Escritura gratuita':['Escritura','gratuita'],'Entrada parcelada no boleto':['Entrada','parcelada','no boleto'],'Entrada parcelada':['Entrada','parcelada'],'Entrada parcelada em até 48x':['Entrada','parcelada','em até 48x'],'Use seu FGTS':['Use seu','FGTS'],'Minha Casa Minha Vida':['Minha Casa','Minha Vida'],'ITBI e registro grátis':['ITBI e','registro grátis'],'Pronto para morar':['Pronto','para morar'],'Mini market':['Mini','market'],'Lavanderia express':['Lavanderia','express'],'Car wash':['Car','wash'],'Torres com elevadores':['Torres com','elevadores'],'Torre com elevador':['Torre com','elevador'],'Estrutura de luxo':['Estrutura','de luxo'],'Espaço pet':['Espaço','pet'],'Alto padrão':['Alto','padrão'],'Parcelamento direto com a construtora':['Parcelamento','direto com a','construtora']};
@@ -110,6 +111,7 @@
     if (d && box) box.classList.toggle("s3", (d.selos || []).length >= 3);
     var arte = document.getElementById("d-lzimg");
     if (d && arte) arte.style.display = d.semArte ? "none" : "";
+    if (arte) arte.classList.toggle("lzcel", !!d && String(d.lzimg || "").indexOf(CRM) === 0);
     if (d) frases(d);
     lateral(slug);
     colunas(slug);
@@ -148,6 +150,7 @@
 
   /* ícones dos quadradinhos novos */
   Object.assign(window.ICO, {
+    balcony: '<path d="M6 12V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v7M12 3v9M3 12h18M4 12v9M20 12v9M3 21h18M8 12v9M12 12v9M16 12v9"/>',
     cart: '<path d="M3 4h2l2.4 11h10.200L20 7H6.200"/><circle cx="9" cy="19.500" r="1.500"/><circle cx="17" cy="19.500" r="1.500"/>',
     gym: '<path d="M7 7v10M17 7v10M4 9.500v5M20 9.500v5M7 12h10"/>',
     washer: '<rect x="5" y="3" width="14" height="18" rx="2"/><circle cx="12" cy="14" r="4"/><path d="M8 6.500h.01M11 6.500h.01"/>',
