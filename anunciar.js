@@ -5,15 +5,15 @@
   var css = document.createElement('style')
   css.textContent =
     '.ax{display:grid;grid-template-columns:1fr 1fr;gap:70px}.ax-i{display:flex;flex-direction:column;align-items:flex-start}' +
-    '.ax h2{font-family:Rubik,var(--f-d);font-weight:700;font-size:clamp(27px,3vw,36px);line-height:1.18;color:#3d3d3d;margin:0 0 26px}' +
+    '.ax h2{font-family:Rubik,var(--f-d);font-weight:600;font-size:clamp(28px,3.2vw,40px);line-height:1.2;letter-spacing:-.005em;color:#333;margin:0 0 32px;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}' +
     '.ax h2 em{font-style:normal;color:var(--red)}' +
     '.ax-l{display:flex;gap:24px;align-items:stretch;margin-bottom:32px}' +
     '.ax-ic{flex:none;width:88px;border-radius:6px;background:linear-gradient(135deg,#a81d23,#d83a40);display:grid;place-items:center}' +
     '.ax-ic svg{width:40px;height:40px;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}' +
     '.ax-ic img{width:52px;height:52px;object-fit:contain}' +
-    '.ax h3{font-family:Rubik,var(--f-d);font-weight:700;font-size:22px;line-height:1.25;color:var(--red);margin:0 0 6px}' +
-    '.ax p{font:400 16px/1.6 Rubik,var(--f-b);color:#444;margin:0;max-width:19em}' +
-    '.ax-b{margin-top:auto;margin-left:112px;width:260px;height:56px;border-radius:8px;border:1.5px solid var(--red);background:#fff;color:var(--red);font:600 16px Rubik,var(--f-b);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;text-decoration:none;white-space:nowrap}' +
+    '.ax h3{font-family:Rubik,var(--f-d);font-weight:600;font-size:23px;line-height:1.3;color:var(--red);margin:0 0 8px;-webkit-font-smoothing:antialiased}' +
+    '.ax p{font:400 17px/1.6 Rubik,var(--f-b);-webkit-font-smoothing:antialiased;color:#4f4f4f;margin:0;max-width:19em}' +
+    '.ax-b{margin-top:auto;margin-left:112px;width:260px;height:56px;border-radius:8px;border:1.5px solid var(--red);background:#fff;color:var(--red);font:600 16px Rubik,var(--f-b);-webkit-font-smoothing:antialiased;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;text-decoration:none;white-space:nowrap}' +
     '.ax-b.cheio{background:var(--red);color:#fff}' +
     '@media (max-width:960px){.ax{grid-template-columns:1fr;gap:56px}}' +
     '@media (max-width:760px){.ax-l{gap:16px}.ax-ic{width:64px}.ax-ic svg{width:30px;height:30px}.ax-ic img{width:40px;height:40px}.ax h3{font-size:19px}.ax-b{margin-left:0;width:100%}}' +
@@ -43,7 +43,7 @@
   function montar() {
     if (document.getElementById('pg-anunciar')) return
     var s = document.createElement('section'); s.id = 'pg-anunciar'; s.className = 'pg'
-    s.innerHTML = '<svg class="abg2" viewBox="0 0 556 600" aria-hidden="true"><use href="#icon"/></svg><div class="wrap"><a class="back" href="#topo">&larr; Voltar ao início</a>' +
+    s.innerHTML = '<svg class="abg2" viewBox="0 0 556 600" aria-hidden="true"><use href="#so-a"/></svg><div class="wrap"><a class="back" href="#topo">&larr; Voltar ao início</a>' +
       '<div class="an-w"><div class="eyebrow">Anuncie seu imóvel</div><article class="cc"><form class="cform" novalidate><div class="an-g">' +
       campo('nome', 'Nome', inp('nome', 'autocomplete="name" placeholder="Seu nome" maxlength="80"'), 1) +
       campo('fone', 'Telefone (WhatsApp)', inp('fone', 'type="tel" autocomplete="tel" placeholder="Seu telefone com DDD" maxlength="20"')) +
