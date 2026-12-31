@@ -21,6 +21,18 @@
     document.body.appendChild(b)
 
     var j = null
+    // Computador: "Simulação" abre o Kaleo com a mensagem já escrita, no lugar do formulário
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a[href$="#simular"]')
+      if (!a || !(window.apartDesktop && window.apartDesktop())) return
+      e.preventDefault(); e.stopPropagation()
+      if (j) j.remove()
+      j = document.createElement('div'); j.className = 'kchat-j'
+      j.innerHTML = '<iframe title="Simulação com o Kaleo" src="' + URL_CHAT + '&sim=1&imovel=' + encodeURIComponent(imovel()) + '"></iframe><button type="button" class="kchat-x" aria-label="Fechar">×</button>'
+      document.body.appendChild(j)
+      j.querySelector('.kchat-x').onclick = fechar
+      b.style.display = 'none'
+    }, true)
     function fechar() { if (j && !j.hidden) { j.hidden = true; b.style.display = ''; b.focus() } }
     b.onclick = function () {
       // No celular abre a tela cheia, igual ao link do Kaleo IA (o teclado funciona melhor assim).
@@ -35,6 +47,20 @@
     }
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') fechar() })
   }
+
+  function imovel() {
+    var h = document.body.classList.contains('det') && document.querySelector('.dhero h1')
+    return h ? h.textContent.trim().slice(0, 80) : ''
+  }
+
+  // Celular: "Simulação" vai direto para o WhatsApp com a mensagem pronta (entra no rodízio)
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href$="#simular"]')
+    if (!a || !window.apartDesktop || window.apartDesktop()) return
+    e.preventDefault(); e.stopPropagation()
+    var t = 'Olá! Vi o imóvel no site e gostaria de fazer uma simulação. Pode me ajudar?' + (imovel() ? ' Tenho interesse no ' + imovel() + '.' : '')
+    location.href = 'https://wa.me/' + (window.APART_NUM || '5575991154780') + '?text=' + encodeURIComponent(t)
+  }, true)
 
   fetch(CRM + '/public/kaleo/canais')
     .then(function (r) { return r.ok ? r.json() : null })
