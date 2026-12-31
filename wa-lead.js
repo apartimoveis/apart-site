@@ -210,6 +210,7 @@
       return;
     }
     ev.preventDefault(); ev.stopPropagation();
-    abrir(a.href, slug);
+    if (window.apartKaleoContato) window.apartKaleoContato(nomeCrm(slug));   /* Kaleo ligado */
+    else abrir(a.href, slug);
   }, true);
 })();

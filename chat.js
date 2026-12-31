@@ -22,17 +22,22 @@
 
     var j = null
     // Computador: "Simulação" abre o Kaleo com a mensagem já escrita, no lugar do formulário
+    function abrirCom(titulo, extra) {
+      if (j) j.remove()
+      j = document.createElement('div'); j.className = 'kchat-j'
+      j.innerHTML = '<iframe title="' + titulo + '" src="' + URL_CHAT + extra + '"></iframe><button type="button" class="kchat-x" aria-label="Fechar">×</button>'
+      document.body.appendChild(j)
+      j.querySelector('.kchat-x').onclick = fechar
+      b.style.display = 'none'
+    }
     document.addEventListener('click', function (e) {
       var a = e.target.closest && e.target.closest('a[href$="#simular"]')
       if (!a || !(window.apartDesktop && window.apartDesktop())) return
       e.preventDefault(); e.stopPropagation()
-      if (j) j.remove()
-      j = document.createElement('div'); j.className = 'kchat-j'
-      j.innerHTML = '<iframe title="Simulação com o Kaleo" src="' + URL_CHAT + '&sim=1&imovel=' + encodeURIComponent(imovel()) + '"></iframe><button type="button" class="kchat-x" aria-label="Fechar">×</button>'
-      document.body.appendChild(j)
-      j.querySelector('.kchat-x').onclick = fechar
-      b.style.display = 'none'
+      abrirCom('Simulação com o Kaleo', '&sim=1&imovel=' + encodeURIComponent(imovel()))
     }, true)
+    // Computador: o WhatsApp do anúncio abre o Kaleo no lugar do formulário (wa-lead.js chama aqui)
+    window.apartKaleoContato = function (nome) { abrirCom('Conversa com o Kaleo', '&contato=1&imovel=' + encodeURIComponent(nome || imovel())) }
     function fechar() { if (j && !j.hidden) { j.hidden = true; b.style.display = ''; b.focus() } }
     b.onclick = function () {
       // No celular abre a tela cheia, igual ao link do Kaleo IA (o teclado funciona melhor assim).
