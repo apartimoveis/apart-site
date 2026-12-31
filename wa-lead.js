@@ -92,10 +92,19 @@
     document.addEventListener("keydown", function (ev) { if (ev.key === "Escape") window.location.href = "/"; });
   };
 
+  /* mensagem de quem clica num imóvel; avulso, aluguel e de corretor vão pelo código */
+  function msgImovel(slug) {
+    var cod = slug && (window.APART_COD || {})[slug], nm = slug && nomeDe(slug);
+    if (!cod && !nm) return "";
+    return "🟢 Olá, vi seu anúncio do " + (cod ? "imóvel cód. " + cod : nm) + " no site! Gostaria de saber mais informações.";
+  }
+
   function urlWA(href, nome, slug) {
     var t = "";
     try { t = new URL(href).searchParams.get("text") || ""; } catch (e) {}
-    if (!t) t = "Olá! Vim pelo site da Apart Imóveis." + (slug && nomeDe(slug) ? " Tenho interesse no " + rot(slug) + "." : "");
+    var mi = /simula/i.test(t) ? "" : msgImovel(slug);
+    if (mi) t = mi;
+    if (!t) t = "Olá! Vim pelo site da Apart Imóveis.";
     if (nome) t += " Meu nome é " + nome + ".";
     return "https://wa.me/" + (window.APART_NUM || NUM) + "?text=" + encodeURIComponent(t);
   }
@@ -194,8 +203,8 @@
     if (/^tel:/i.test(a.getAttribute("href") || "") && !desktop()) return;   /* no celular o número continua ligando */
     var slug = slugAtual(a);
     if (!desktop()) {   /* celular: o próprio link abre o WhatsApp, com a mensagem pronta e sem formulário */
-      var u = new URL(a.href), txt = u.searchParams.get("text") || "Olá! Vim pelo site da Apart Imóveis.", nm = nomeDe(slug);
-      if (nm && txt.indexOf(nm) < 0) txt += " Tenho interesse no " + nm + ".";
+      var u = new URL(a.href), txt = u.searchParams.get("text") || "Olá! Vim pelo site da Apart Imóveis.";
+      if (!/simula/i.test(txt)) txt = msgImovel(slug) || txt;
       a.href = u.origin + u.pathname + "?text=" + encodeURIComponent(txt);
       ev.stopPropagation();
       return;

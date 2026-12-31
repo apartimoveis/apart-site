@@ -198,6 +198,7 @@
       tipo: /^lote/i.test(selo) ? "Lote" : /^casa/i.test(selo) ? "Casa" : "Apartamento", q: quartos, preco: txt(c.preco), badge: selo, linha: "", cod: cod, semNome: semNome, neg: aluguel ? "ALUGUEL" : "COMPRA" });
     IMOVEIS[IMOVEIS.length - 1].postado = Number(it.postado_em) || 0;
     if (it.vendido) { VENDIDOS[slug] = 1; }
+    if (it.por_codigo && cod) (window.APART_COD = window.APART_COD || {})[slug] = cod;
     var seo = (window.APART_SEO || {})[slug]; if (seo) { DET[slug].seoT = seo[0]; DET[slug].seoD = seo[1]; }
     var fim = {}; for (var k in c) fim[k] = c[k];
     delete fim.end; delete fim.capa; /* já tratados acima */
