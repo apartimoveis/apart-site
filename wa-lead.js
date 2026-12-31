@@ -1,8 +1,8 @@
 /* Captura de contato nos botões de WhatsApp do site.
-   Qualquer clique em WhatsApp abre a janela "Fale com a gente" (nome, telefone, e-mail) e envia o contato ao CRM
+   No computador, o clique em WhatsApp abre a janela "Fale com a gente" (nome, telefone, e-mail) e envia o contato ao CRM
    com origem "site" e o imóvel da página.
    Computador: só envia ao CRM, e um corretor chama a pessoa (o WhatsApp Web pediria QR Code).
-   Celular: envia ao CRM e em seguida abre o WhatsApp. */
+   Celular: os botões abrem o WhatsApp direto, com a mensagem pronta; o contato entra no CRM quando a pessoa envia. */
 (function () {
   var CRM = "https://crm.apartimoveisimob.com.br/public/leads";
   var NUM = "5575991154780";
@@ -192,14 +192,15 @@
     var a = ev.target.closest ? ev.target.closest('a[href*="wa.me/55"], a[href^="tel:"]') : null;
     if (!a) return;
     if (/^tel:/i.test(a.getAttribute("href") || "") && !desktop()) return;   /* no celular o número continua ligando */
-    ev.preventDefault(); ev.stopPropagation();
-    var slug = slugAtual(a), salvo = null;
-    try { salvo = JSON.parse(ls(KEY) || "null"); } catch (x) {}
-    if (salvo && salvo.name && salvo.phone && !desktop()) {   /* celular, dados já deixados nesta visita: vai direto ao WhatsApp */
-      if ((ls("apart_last") || "") !== slug) { ls("apart_last", slug); enviar({ name: salvo.name, phone: salvo.phone, email: salvo.email, imovel: slug, message: "Pediu atendimento pelo WhatsApp do site." + (nomeCrm(slug) ? " Imóvel: " + nomeCrm(slug) + "." : "") }); }
-      window.open(urlWA(a.href, salvo.name, slug), "_blank", "noopener");
+    var slug = slugAtual(a);
+    if (!desktop()) {   /* celular: o próprio link abre o WhatsApp, com a mensagem pronta e sem formulário */
+      var u = new URL(a.href), txt = u.searchParams.get("text") || "Olá! Vim pelo site da Apart Imóveis.", nm = nomeDe(slug);
+      if (nm && txt.indexOf(nm) < 0) txt += " Tenho interesse no " + nm + ".";
+      a.href = u.origin + u.pathname + "?text=" + encodeURIComponent(txt);
+      ev.stopPropagation();
       return;
     }
+    ev.preventDefault(); ev.stopPropagation();
     abrir(a.href, slug);
   }, true);
 })();
