@@ -3,7 +3,7 @@
 (function () {
   "use strict";
   var CRM = window.APART_CRM || "https://crm.apartimoveisimob.com.br";
-  var TIPOS = { "atlanta-ii": 1, "life-residence": 1, "acqua-venture-america": 1 };
+  var TIPOS = { "atlanta-ii": 1, "life-residence": 1, "acqua-venture-america": 1, "azure-fraga-maia": 1 };
   var ICONES = {
     ruler: '<path d="M3 16.5 16.5 3 21 7.5 7.5 21z"/><path d="M7 13l2 2M10 10l2 2M13 7l2 2"/>',
     bld: '<path d="M5 21V4h9v17M14 9h5v12M8 8h3M8 12h3M8 16h3M3 21h18"/>',
