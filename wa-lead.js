@@ -55,7 +55,7 @@
       if (nome && msg.indexOf("Imóvel: ") < 0) msg = /^Fez a simulação/.test(msg) ? msg.slice(0, 420) + "; Imóvel: " + nome + "." : (msg.slice(0, 420) + " Imóvel: " + nome + ".").trim();
       var corpo = JSON.stringify({
         name: d.name, phone: d.phone, email: d.email || undefined, message: msg || undefined,
-        source: "site", imovel: slug || undefined, ref: d.ref || ref() || undefined, website: d.website || ""
+        source: "site", imovel: slug || undefined, ref: d.empresa ? undefined : d.ref || ref() || undefined, website: d.website || ""
       });
       fetch(CRM, { method: "POST", headers: { "content-type": "application/json" }, body: corpo, keepalive: true, mode: "cors" }).catch(function () {});
     } catch (e) {}
@@ -63,7 +63,7 @@
   window.apartDesktop = desktop;
   window.apartLead = function (d) {
     if (!d || !d.name || soDigitos(d.phone).length < 10) return;
-    enviar({ name: d.name, phone: soDigitos(d.phone), email: d.email, message: d.message, imovel: d.imovel || slugAtual(), ref: d.ref });
+    enviar({ name: d.name, phone: soDigitos(d.phone), email: d.email, message: d.message, imovel: d.imovel || slugAtual(), ref: d.ref, empresa: d.empresa });
   };
 
   window.apartThanks = function (tipo) {
@@ -200,6 +200,7 @@
     if (ev.defaultPrevented || ev.button || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) return;
     var a = ev.target.closest ? ev.target.closest('a[href*="wa.me/55"], a[href^="tel:"]') : null;
     if (!a) return;
+    if (window.APART_CORRETOR && a.closest("footer, #pg-contato")) return;   /* contato da imobiliária: abre direto */
     if (/^tel:/i.test(a.getAttribute("href") || "") && !desktop()) return;   /* no celular o número continua ligando */
     var slug = slugAtual(a);
     if (!desktop()) {   /* celular: o próprio link abre o WhatsApp, com a mensagem pronta e sem formulário */

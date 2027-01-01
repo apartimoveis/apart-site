@@ -1019,7 +1019,7 @@ var s=document.getElementById("st"),r=H[d],op=r&&m>=r[0]&&m<r[1];
 s.hidden=false;s.className="st"+(op?" open":"");
 s.querySelector("span").textContent=op?"Aberto agora · fecha às "+Math.floor(r[1]/60)+"h"+(r[1]%60?(""+r[1]%60):""):"Fechado agora";})();
 (function(){var c=document.getElementById("cp-mail");if(c)c.onclick=function(){var t=document.getElementById("cp-t"),m="apartimoveisimob@gmail.com";try{navigator.clipboard.writeText(m)}catch(e){}t.textContent="E-mail copiado!";setTimeout(function(){t.textContent=m},1800)};
-var f=document.getElementById("cform");if(f)f.addEventListener("submit",function(e){e.preventDefault();var n=document.getElementById("c-n").value.trim(),t=document.getElementById("c-t").value.trim(),m=document.getElementById("c-e").value.trim(),x=document.getElementById("c-m").value.trim();var s="Olá! "+(n?"Me chamo "+n+". ":"")+(t?"Telefone: "+t+". ":"")+(m?"E-mail: "+m+". ":"")+x;try{window.apartLead&&window.apartLead({name:n,phone:t,email:m,message:x})}catch(_){}window.open("https://wa.me/"+(window.APART_NUM||"5575991154780")+"?text="+encodeURIComponent(s),"_blank")})})();
+var f=document.getElementById("cform");if(f)f.addEventListener("submit",function(e){e.preventDefault();var n=document.getElementById("c-n").value.trim(),t=document.getElementById("c-t").value.trim(),m=document.getElementById("c-e").value.trim(),x=document.getElementById("c-m").value.trim();var s="Olá! "+(n?"Me chamo "+n+". ":"")+(t?"Telefone: "+t+". ":"")+(m?"E-mail: "+m+". ":"")+x;try{window.apartLead&&window.apartLead({name:n,phone:t,email:m,message:x,empresa:!!window.APART_CORRETOR})}catch(_){}window.open("https://wa.me/"+((window.APART_CORRETOR?window.APART_EMPRESA:window.APART_NUM)||"5575991154780")+"?text="+encodeURIComponent(s),"_blank")})})();
 route();
 
 (function(){var F=document.getElementById("sform");if(!F)return;
@@ -1060,10 +1060,11 @@ window.open("https://wa.me/"+(window.APART_NUM||"5575991154780")+"?text="+encode
 })();
 </script>
 
+<script src="corretor.js?v=1"></script>
 <script src="crm-pagina.js?v=13" defer></script><script src="veja.js?v=5" defer></script>
-<script src="wa-lead.js?v=6" defer></script>
-<script src="chat.js?v=10" defer></script>
-<script src="site-conta.js?v=3" defer></script>
+<script src="wa-lead.js?v=7" defer></script>
+<script src="chat.js?v=11" defer></script>
+<script src="site-conta.js?v=4" defer></script>
 <script src="anunciar.js?v=4" defer></script>
 <script src="limpar.js?v=1"></script>
 </body>

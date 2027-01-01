@@ -3,6 +3,7 @@
 (function () {
   var CRM = 'https://crm.apartimoveisimob.com.br'
   var URL_CHAT = CRM + '/kaleo-ia?origem=site'
+    if (window.APART_REF) URL_CHAT += (URL_CHAT.indexOf('?') < 0 ? '?' : '&') + 'c=' + window.APART_REF
 
   function montar() {
     var css = document.createElement('style')

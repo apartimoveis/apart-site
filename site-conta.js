@@ -28,25 +28,29 @@
   function fmt(d) { return "(" + d.slice(0, 2) + ") " + d.slice(2, d.length - 4) + "-" + d.slice(-4); }
   function trocar() {
     if (!cfg) return;
+    /* no site de um corretor, o número da imobiliária só continua no rodapé */
+    var raizes = window.APART_CORRETOR ? document.querySelectorAll("footer, #pg-contato") : [document];
+    Array.prototype.forEach.call(raizes, function (raiz) {
     var zap = cfg.whatsapp, tel = cfg.telefone;
-    if (zap) Array.prototype.forEach.call(document.querySelectorAll('a[href*="wa.me/55"]'), function (a) {
+    if (zap) Array.prototype.forEach.call(raiz.querySelectorAll('a[href*="wa.me/55"]'), function (a) {
       var h = a.getAttribute("href"), n = h.replace(/wa\.me\/55\d+/, "wa.me/55" + zap); if (n !== h) a.setAttribute("href", n);
     });
-    if (tel) Array.prototype.forEach.call(document.querySelectorAll('a[href^="tel:"]'), function (a) {
+    if (tel) Array.prototype.forEach.call(raiz.querySelectorAll('a[href^="tel:"]'), function (a) {
       if (a.getAttribute("href") !== "tel:+55" + tel) a.setAttribute("href", "tel:+55" + tel);
       var l = a.getAttribute("aria-label"); if (l && l.indexOf(fmt(ANTIGO)) > -1) a.setAttribute("aria-label", l.replace(fmt(ANTIGO), fmt(tel)));
     });
     if (tel && tel !== ANTIGO) {
-      var w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT), t;
+      var w = document.createTreeWalker(raiz === document ? document.body : raiz, NodeFilter.SHOW_TEXT), t;
       while ((t = w.nextNode())) if (t.nodeValue.indexOf(fmt(ANTIGO)) > -1) t.nodeValue = t.nodeValue.split(fmt(ANTIGO)).join(fmt(tel));
     }
+    });
   }
   fetch(CRM + "/public/site/config", { cache: "no-store" })
     .then(function (r) { return r.ok ? r.json() : null; })
     .then(function (j) {
       if (j && j.banners) { if (window.apartBanner) window.apartBanner(j.banners, CRM); else window.APART_BAN = [j.banners, CRM]; }
       if (!j || !/^\d{10,11}$/.test(j.whatsapp || "") || !/^\d{10,11}$/.test(j.telefone || "")) return;
-      cfg = j; window.APART_NUM = "55" + j.whatsapp; trocar();
+      cfg = j; window.APART_EMPRESA = "55" + j.whatsapp; if (!window.APART_CORRETOR) window.APART_NUM = "55" + j.whatsapp; trocar();
       if (window.MutationObserver) new MutationObserver(trocar).observe(document.body, { childList: true, subtree: true });
     })
     .catch(function () {});
